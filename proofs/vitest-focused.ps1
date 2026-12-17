@@ -19,8 +19,14 @@ pnpm --version
 
 Write-Host '== install'
 $sw = [Diagnostics.Stopwatch]::StartNew()
-pnpm install --frozen-lockfile
+pnpm install --frozen-lockfile --prefer-offline
 $install = $LASTEXITCODE
+if ($install -ne 0) {
+  Write-Host ("install attempt 1 failed (exit={0}); retrying once after 5s" -f $install)
+  Start-Sleep -Seconds 5
+  pnpm install --frozen-lockfile
+  $install = $LASTEXITCODE
+}
 Write-Host ("install exit={0} after {1:n0}s" -f $install, $sw.Elapsed.TotalSeconds)
 if ($install) { exit $install }
 

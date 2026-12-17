@@ -19,9 +19,19 @@ pnpm --version
 
 echo "== install"
 t0=$(date +%s)
-pnpm install --frozen-lockfile
+set +e
+pnpm install --frozen-lockfile --prefer-offline
+install_rc=$?
+if [[ "$install_rc" -ne 0 ]]; then
+  echo "install attempt 1 failed (exit=$install_rc); retrying once after 5s"
+  sleep 5
+  pnpm install --frozen-lockfile
+  install_rc=$?
+fi
+set -e
 t1=$(date +%s)
-echo "install exit=0 after $((t1 - t0))s"
+echo "install exit=$install_rc after $((t1 - t0))s"
+[[ "$install_rc" -eq 0 ]] || exit "$install_rc"
 
 echo "== focused vitest (${#files[@]} files)"
 t2=$(date +%s)
