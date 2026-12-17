@@ -5,7 +5,7 @@ if ([string]::IsNullOrWhiteSpace($env:PROOF_TESTS) -or $env:PROOF_TESTS -eq 'non
   throw 'PROOF_TESTS must list one or more repo-relative test files'
 }
 
-$files = $env:PROOF_TESTS -split '\s+' | Where-Object { $_ -ne '' }
+[string[]]$files = @($env:PROOF_TESTS -split '\s+' | Where-Object { $_ -ne '' })
 foreach ($f in $files) {
   if (-not (Test-Path -LiteralPath $f -PathType Leaf)) {
     throw "Test file not found in checkout: $f"
