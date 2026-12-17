@@ -26,7 +26,7 @@ echo "install exit=0 after $((t1 - t0))s"
 echo "== focused vitest (${#files[@]} files)"
 t2=$(date +%s)
 set +e
-pnpm exec vitest run "${files[@]}" 2>&1 | tee "$PROOF_OUT/vitest.log"
+pnpm test "${files[@]}" 2>&1 | tee "$PROOF_OUT/vitest.log"
 rc=${PIPESTATUS[0]}
 set -e
 t3=$(date +%s)

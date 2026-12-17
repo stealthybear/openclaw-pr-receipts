@@ -26,7 +26,7 @@ if ($install) { exit $install }
 
 Write-Host ("== focused vitest ({0} files)" -f $files.Count)
 $sw.Restart()
-pnpm exec vitest run @files 2>&1 | Tee-Object -FilePath (Join-Path $env:PROOF_OUT 'vitest.log')
+pnpm test @files 2>&1 | Tee-Object -FilePath (Join-Path $env:PROOF_OUT 'vitest.log')
 $code = $LASTEXITCODE
 Write-Host ("vitest exit={0} files={1} after {2:n0}s" -f $code, $files.Count, $sw.Elapsed.TotalSeconds)
 exit $code
