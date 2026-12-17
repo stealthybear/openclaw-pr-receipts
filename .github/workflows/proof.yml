@@ -30,6 +30,10 @@ on:
         description: "Proof script under proofs/ (.ps1 runs in PowerShell, .sh in bash)"
         required: true
         default: proofs/roundtrip.ps1
+      tests:
+        description: "Optional space-separated repo-relative *.test.(ts|mts|js|mjs) files (max 12)"
+        required: false
+        default: none
       pr_ref:
         description: "Optional PR label (e.g. openclaw/openclaw#225322) to cancel stale runs per PR"
         required: false
@@ -55,6 +59,7 @@ jobs:
       UPSTREAM_REPO: ${{ inputs.repo }}
       UPSTREAM_REF: ${{ inputs.ref }}
       PROOF_SCRIPT: ${{ inputs.script }}
+      PROOF_TESTS: ${{ inputs.tests }}
       PROOF_PR_REF: ${{ inputs.pr_ref }}
       PROOF_TIMEOUT: ${{ inputs.timeout }}
       COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
@@ -69,6 +74,14 @@ jobs:
           [[ "$PROOF_SCRIPT" =~ ^proofs/[A-Za-z0-9._/-]+\.(ps1|sh)$ && "$PROOF_SCRIPT" != *..* ]] || { echo "::error::script must be proofs/<path>.ps1 or .sh"; exit 1; }
           [[ "$PROOF_PR_REF" =~ ^[A-Za-z0-9._/#-]{1,80}$ ]] || { echo "::error::pr_ref contains invalid characters"; exit 1; }
           [[ "$PROOF_TIMEOUT" =~ ^[0-9]+$ ]] && (( PROOF_TIMEOUT >= 1 && PROOF_TIMEOUT <= 45 )) || { echo "::error::timeout must be 1-45 minutes"; exit 1; }
+          if [[ "$PROOF_TESTS" != "none" ]]; then
+            [[ "${#PROOF_TESTS}" -le 1000 && "$PROOF_TESTS" != *..* ]] || { echo "::error::tests input too long or contains .."; exit 1; }
+            read -r -a test_list <<< "$PROOF_TESTS"
+            (( ${#test_list[@]} >= 1 && ${#test_list[@]} <= 12 )) || { echo "::error::tests must have 1-12 files"; exit 1; }
+            for t in "${test_list[@]}"; do
+              [[ "$t" =~ ^[A-Za-z0-9._/-]+\.test\.(ts|mts|js|mjs)$ && "$t" != /* ]] || { echo "::error::invalid test path: $t"; exit 1; }
+            done
+          fi
 
       - name: Check out proof scripts (this repo)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -94,6 +107,7 @@ jobs:
             echo "- PR ref: \`${PROOF_PR_REF}\`"
             echo "- Runner image: \`${ImageOS:-unknown}\` version \`${ImageVersion:-unknown}\`"
             echo "- Script: \`${PROOF_SCRIPT}\` at runner commit \`${GITHUB_SHA}\`"
+            [[ "$PROOF_TESTS" != "none" ]] && echo "- Tests: \`${PROOF_TESTS}\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Set up Node
@@ -193,6 +207,7 @@ jobs:
           UPSTREAM_REF: ${{ inputs.ref }}
           PROOF_OS: ${{ inputs.os }}
           PROOF_SCRIPT: ${{ inputs.script }}
+          PROOF_TESTS: ${{ inputs.tests }}
           PROOF_PR_REF: ${{ inputs.pr_ref }}
         shell: bash
         run: |
@@ -251,15 +266,18 @@ jobs:
               f"pnpm {sanitize(meta.get('pnpmVersion', 'unknown'))})"
           )
 
-          header = "\n".join([
+          header_lines = [
               marker,
               f"- **result:** `{result}` (transcript={state}, sha256=`{transcript_sha256[:16]}`)",
               f"- **target:** `{sanitize(env['UPSTREAM_REPO'])}@{sanitize(env['UPSTREAM_REF'])}` (checked_out=`{sanitize(meta.get('checkedOutSha', 'unknown'))}`, pr=`{sanitize(env['PROOF_PR_REF'])}`)",
               f"- **harness:** `{sanitize(env['PROOF_SCRIPT'])}` at runner commit `{sanitize(env['GITHUB_SHA'])}`",
               f"- **environment:** `{env_line}`",
               f"- **run:** {run_url} (attempt {sanitize(env['GITHUB_RUN_ATTEMPT'])})",
-          ])
-          body = f"{header}\n\n```text\n{excerpt}\n```"
+          ]
+          if env.get("PROOF_TESTS", "none") != "none":
+              header_lines.insert(4, f"- **tests:** `{sanitize(env['PROOF_TESTS'])}`")
+
+          body = "\n".join(header_lines) + f"\n\n```text\n{excerpt}\n```"
 
           def api(path, **data):
               cmd = ["gh", "api", "repos/" + env["GITHUB_REPOSITORY"] + "/issues" + path]

@@ -37,5 +37,7 @@ Designed to run opportunistically in parallel with local verification:
 ## Scripts
 
 - `proofs/roundtrip.ps1` / `proofs/roundtrip.sh`: fast checkout + OS + Node + package sanity check.
+- `proofs/vitest-focused.ps1` / `proofs/vitest-focused.sh`: installs pinned dependencies and runs
+  a strictly validated list of 1–12 repo-relative `*.test.(ts|mts|js|mjs)` files (`tests` input).
 - `proofs/windows-paths.ps1`: installs dependencies and runs OpenClaw's focused Windows path/sandbox
   unit tests.
