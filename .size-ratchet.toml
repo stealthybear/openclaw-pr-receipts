@@ -1,0 +1,11 @@
+# Local file-size ratchet configuration for pre-commit checks.
+# Legacy files over prod_warn warn on <=20 net lines per commit and fail above it.
+# New/small files over prod_warn/test_warn emit an advisory note (30-day calibration).
+prod_warn = 600
+test_warn = 1000
+legacy_warn_delta = 20
+
+[frozen]
+
+[exceptions]
+# "path/to/file.py" = 700  # why: one-line reason (required when adding or raising)
