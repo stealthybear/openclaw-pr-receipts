@@ -17,7 +17,7 @@ an error if one differs.
 | File in `data/` | What it holds |
 |---|---|
 | `opened.csv` | 9,848 PRs opened 15–29 December: author group, size, and the number of versions of ClawSweeper's review comment, as GitHub counts them. Blank means no review; 0 means it was never edited, so one review |
-| `merged.jsonl` | 6,095 PRs merged 17–29 December: the last review and all earlier ones, with their findings. 4,577 were reviewed |
+| `merged.jsonl` | 6,095 PRs merged 17–29 December: the last review and all earlier ones, with each finding's level, title and cited lines. 4,577 were reviewed |
 | `later_findings.csv` | Every P0–P2 that first appeared in a repeat review, and whether its lines had changed since the previous and the first review |
 | `sample.jsonl` | 23 of the late findings on unchanged lines, picked at random and read by an AI model (Claude Opus 5.6). `says_it_was_there_earlier` is its answer to: does the finding itself say the problem was there at an earlier review? |
 | `rejections.json` | Links to 216 comments in which one maintainer rejected findings, the prompt that sorted them, and the 372 sorted findings |
