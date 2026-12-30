@@ -41,3 +41,8 @@ Designed to run opportunistically in parallel with local verification:
   a strictly validated list of 1–12 repo-relative `*.test.(ts|mts|js|mjs)` files (`tests` input).
 - `proofs/windows-paths.ps1`: installs dependencies and runs OpenClaw's focused Windows path/sandbox
   unit tests.
+
+## Other published evidence
+
+- `clawsweeper-review-metrics/`: code and data behind the review figures in
+  [openclaw/clawsweeper#2519](https://github.com/openclaw/clawsweeper/issues/2519). It runs by hand and no workflow uses it.
