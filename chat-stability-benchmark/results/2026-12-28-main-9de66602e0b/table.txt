@@ -1,0 +1,174 @@
+
+web                           stays     once    order  reading   follow    blank    opens   opens after
+bench-open                      0/3      0/3      0/3        -        -      0/3      3/3   817 ms
+bench-return                    0/3      0/3      0/3      0/3        -      0/3      3/3   422 ms, 649 ms, 163 ms
+bench-read-back                 0/3      0/3      0/3      0/3      0/3      0/3      3/3   424 ms
+bench-answer                    0/3      0/3      0/3        -      0/3      0/3      0/3   614 ms
+bench-read-while-writing        0/3      0/3      0/3      0/3      0/3      0/3      0/3   495 ms
+bench-long-task                 3/3      0/3      0/3        -      3/3      3/3      3/3   623 ms
+bench-leave-and-return          3/3      0/3      0/3        -      3/3      0/3      0/3   613 ms, 747 ms, 644 ms
+bench-add-message               0/3      0/3      3/3        -      3/3      0/3      0/3   558 ms
+bench-stop                      0/3      0/3      0/3        -      0/3      0/3      0/3   478 ms
+bench-network-gap               0/3      0/3      0/3        -      0/3      0/3      0/3   531 ms
+bench-send-offline              0/3      0/3      0/3        -      0/3      0/3      3/3   481 ms
+typical length, ms              275        -     8143        -      609       72      199
+typical jump, px/dp/pt            -        -       86        -      190        -      767
+web: 12 of 67 promises broken (goal: 0)
+  bench-open run 1 opens: 2x, worst 279 ms 767 px at 5.50s “2020winterhas6735filescomparingthemwithlastmonthscopynow”
+  bench-open run 2 opens: 2x, worst 246 ms 767 px at 5.08s “2020winterhas6735filescomparingthemwithlastmonthscopynow”
+  bench-open run 3 opens: 2x, worst 315 ms 767 px at 6.14s “2020winterhas6735filescomparingthemwithlastmonthscopynow”
+  bench-return run 1 opens: 2x, worst 163 ms 767 px at 4.84s “2020winterhas6735filescomparingthemwithlastmonthscopynow”
+  bench-return run 2 opens: 2x, worst 171 ms 767 px at 4.95s “2020winterhas6735filescomparingthemwithlastmonthscopynow”
+  bench-return run 3 opens: 2x, worst 171 ms 767 px at 4.87s “2020winterhas6735filescomparingthemwithlastmonthscopynow”
+  bench-read-back run 1 opens: 2x, worst 159 ms 767 px at 4.85s “2020winterhas6735filescomparingthemwithlastmonthscopynow”
+  bench-read-back run 2 opens: 2x, worst 234 ms 767 px at 5.06s “2020winterhas6735filescomparingthemwithlastmonthscopynow”
+  bench-read-back run 3 opens: 2x, worst 164 ms 767 px at 4.84s “2020winterhas6735filescomparingthemwithlastmonthscopynow”
+  bench-long-task run 1 stays: 10x, worst 270 ms 0 px at 51.92s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-long-task run 1 follow: 7x, worst 592 ms 767 px at 42.35s “cdmntphotosskitrip”
+  bench-long-task run 1 blank: 1x, worst 51 ms 0 px at 12.09s “nothing there”
+  bench-long-task run 1 opens: 2x, worst 135 ms 597 px at 5.78s “campinghas7damagedfilestheother4169openandmatchthecopy”
+  bench-long-task run 2 stays: 10x, worst 274 ms 0 px at 52.43s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-long-task run 2 follow: 7x, worst 611 ms 767 px at 42.94s “cdmntphotosskitrip”
+  bench-long-task run 2 blank: 1x, worst 72 ms 0 px at 12.65s “nothing there”
+  bench-long-task run 2 opens: 2x, worst 199 ms 597 px at 6.08s “campinghas7damagedfilestheother4169openandmatchthecopy”
+  bench-long-task run 3 stays: 10x, worst 308 ms 0 px at 53.01s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-long-task run 3 follow: 7x, worst 638 ms 767 px at 43.49s “cdmntphotosskitrip”
+  bench-long-task run 3 blank: 1x, worst 74 ms 0 px at 12.44s “nothing there”
+  bench-long-task run 3 opens: 2x, worst 219 ms 597 px at 6.13s “campinghas7damagedfilestheother4169openandmatchthecopy”
+  bench-leave-and-return run 1 stays: 2x, worst 209 ms 0 px at 50.74s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-leave-and-return run 1 follow: 6x, worst 602 ms 12 px at 41.35s “thenightlybackuptakesoverfourhoursfindoutwhyandfixit”
+  bench-leave-and-return run 2 stays: 2x, worst 287 ms 0 px at 51.42s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-leave-and-return run 2 follow: 6x, worst 630 ms 12 px at 41.61s “thenightlybackuptakesoverfourhoursfindoutwhyandfixit”
+  bench-leave-and-return run 3 stays: 2x, worst 276 ms 0 px at 51.68s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-leave-and-return run 3 follow: 6x, worst 609 ms 12 px at 42.23s “thenightlybackuptakesoverfourhoursfindoutwhyandfixit”
+  bench-add-message run 1 order: 1x, worst 7882 ms 86 px at 35.70s “alsocheckthephotosfolder / startingthefullcheckitreadseveryf”
+  bench-add-message run 1 follow: 2x, worst 362 ms 190 px at 35.36s “whatilookedatinsportsday”
+  bench-add-message run 2 order: 2x, worst 8656 ms 118 px at 18.13s “alsocheckthephotosfolder / halfwaynodamagedfilessofarcheckin”
+  bench-add-message run 2 follow: 3x, worst 6156 ms 190 px at 20.63s “whatilookedatinsportsday”
+  bench-add-message run 3 order: 1x, worst 8143 ms 86 px at 35.96s “alsocheckthephotosfolder / startingthefullcheckitreadseveryf”
+  bench-add-message run 3 follow: 2x, worst 575 ms 150 px at 35.41s “whatilookedatinsportsday”
+  bench-send-offline run 1 opens: 2x, worst 194 ms 767 px at 4.89s “lesson1has3953filescomparingthemwithlastmonthscopynow”
+  bench-send-offline run 2 opens: 2x, worst 205 ms 767 px at 5.15s “lesson1has3953filescomparingthemwithlastmonthscopynow”
+  bench-send-offline run 3 opens: 4x, worst 207 ms 767 px at 4.83s “lesson1has3953filescomparingthemwithlastmonthscopynow”
+
+android                       stays     once    order  reading   follow    blank    opens   opens after
+bench-open                      0/3      0/3      0/3        -        -      0/3      2/3   1176 ms
+bench-return                    0/3      0/3      0/3      0/3        -      0/3      3/3   1308 ms, 568 ms, 255 ms
+bench-read-back                 0/3      0/3      0/3      0/3      0/3      0/3      3/3   731 ms
+bench-answer                    0/3      0/3      0/3        -      3/3      0/3      3/3   1056 ms
+bench-read-while-writing        0/3      0/3      0/3      3/3      1/3      0/3      3/3   841 ms
+bench-long-task                 0/3      0/3      0/3        -      2/3      0/3      3/3   1117 ms
+bench-leave-and-return          2/3      0/3      0/3        -      3/3      0/3      3/3   1312 ms, 534 ms, 99 ms
+bench-add-message               0/3      0/3      3/3        -      3/3      0/3      3/3   826 ms
+bench-stop                      0/3      0/3      0/3        -      3/3      0/3      3/3   907 ms
+bench-network-gap               0/3      0/3      0/3        -      3/3      0/3      3/3   975 ms
+bench-send-offline              0/3      0/3      0/3        -      3/3      0/3      3/3   771 ms
+typical length, ms              128        -    20480     6190     4000        -      214
+typical jump, px/dp/pt            -        -      192      131      388        -      700
+android: 22 of 67 promises broken (goal: 0)
+  bench-open run 1 opens: 1x, worst 121 ms 700 px at 10.07s “torunthesamecheckon2020winteryourself”
+  bench-open run 2 opens: 1x, worst 211 ms 700 px at 9.64s “torunthesamecheckon2020winteryourself”
+  bench-return run 1 opens: 3x, worst 243 ms 700 px at 9.55s “torunthesamecheckon2020winteryourself”
+  bench-return run 2 opens: 3x, worst 497 ms 700 px at 9.59s “torunthesamecheckon2020winteryourself”
+  bench-return run 3 opens: 3x, worst 448 ms 700 px at 11.99s “torunthesamecheckon2020winteryourself”
+  bench-read-back run 1 opens: 1x, worst 285 ms 700 px at 9.78s “torunthesamecheckon2020winteryourself”
+  bench-read-back run 2 opens: 1x, worst 229 ms 700 px at 9.76s “torunthesamecheckon2020winteryourself”
+  bench-read-back run 3 opens: 1x, worst 255 ms 700 px at 10.63s “torunthesamecheckon2020winteryourself”
+  bench-answer run 1 follow: 2x, worst 92 ms 388 px at 33.63s “monthlyrestoretestpicktenrandomphotosandopenthemfromthecopy”
+  bench-answer run 1 opens: 1x, worst 146 ms 700 px at 12.66s “scansdisfineall1507filesopenandmatchthecopy”
+  bench-answer run 2 follow: 1x, worst 50 ms 388 px at 38.86s “afullreadof64randomones”
+  bench-answer run 2 opens: 1x, worst 89 ms 700 px at 12.80s “scansdisfineall1507filesopenandmatchthecopy”
+  bench-answer run 3 follow: 3x, worst 11115 ms 388 px at 25.59s “ittakes352gbandnobodyhasopeneditsincemarchyoucouldmovescansd”
+  bench-answer run 3 opens: 1x, worst 265 ms 700 px at 14.97s “scansdisfineall1507filesopenandmatchthecopy”
+  bench-read-while-writing run 1 reading: 1x, worst 6113 ms 131 px at 31.30s “afullreadof40randomones”
+  bench-read-while-writing run 1 opens: 1x, worst 139 ms 700 px at 11.74s “countingthefilesinletters3first”
+  bench-read-while-writing run 2 reading: 1x, worst 6204 ms 40 px at 31.03s “ittakes406gbandnobodyhasopeneditsincejuneyoucouldmoveletters”
+  bench-read-while-writing run 2 opens: 1x, worst 213 ms 700 px at 13.23s “countingthefilesinletters3first”
+  bench-read-while-writing run 3 reading: 11x, worst 6190 ms 856 px at 32.96s “letters2isfineall2892filesopenandmatchthecopy”
+  bench-read-while-writing run 3 follow: 1x, worst 4000 ms 16 px at 21.29s “theoldestfileinletters3isfrom2013afewhaveawrongdateinthename”
+  bench-read-while-writing run 3 opens: 1x, worst 276 ms 700 px at 12.99s “countingthefilesinletters3first”
+  bench-long-task run 1 follow: 2x, worst 141 ms 388 px at 67.46s “thelogshowstwofullscansinonerunthatshouldneverhappensoimchec”
+  bench-long-task run 1 opens: 1x, worst 90 ms 700 px at 12.91s “checkthefolderskitripfordamagedfiles”
+  bench-long-task run 2 follow: 1x, worst 50 ms 388 px at 67.95s “illstartwithlastnightslogandthejobssettings”
+  bench-long-task run 2 opens: 1x, worst 248 ms 700 px at 13.47s “checkthefolderskitripfordamagedfiles”
+  bench-long-task run 3 opens: 1x, worst 291 ms 700 px at 16.17s “checkthefolderskitripfordamagedfiles”
+  bench-leave-and-return run 1 stays: 1x, worst 203 ms 0 px at 65.26s “thatismostofitcompressioncoststwohoursandsavesalmostnothingo”
+  bench-leave-and-return run 1 follow: 3x, worst 21267 ms 569 px at 40.28s “invoiceshas2damagedfilestheother3365openandmatchthecopy”
+  bench-leave-and-return run 1 opens: 2x, worst 286 ms 700 px at 11.38s “countingthefilesininvoicesfirst”
+  bench-leave-and-return run 2 follow: 2x, worst 23062 ms 700 px at 39.05s “invoiceshas2damagedfilestheother3365openandmatchthecopy”
+  bench-leave-and-return run 2 opens: 2x, worst 188 ms 700 px at 12.19s “countingthefilesininvoicesfirst”
+  bench-leave-and-return run 3 stays: 1x, worst 54 ms 0 px at 71.64s “thenightlybackupnowtakes38minutesinsteadof4hours10minutesitw”
+  bench-leave-and-return run 3 follow: 3x, worst 21674 ms 560 px at 46.02s “invoiceshas2damagedfilestheother3365openandmatchthecopy”
+  bench-leave-and-return run 3 opens: 2x, worst 359 ms 700 px at 13.20s “countingthefilesininvoicesfirst”
+  bench-add-message run 1 order: 2x, worst 20480 ms 192 px at 27.33s “alsocheckthephotosfolder / startingthefullcheckitreadseveryf”
+  bench-add-message run 1 follow: 2x, worst 2892 ms 388 px at 19.79s “whatilookedatinsportsday”
+  bench-add-message run 1 opens: 1x, worst 215 ms 700 px at 12.92s “checkthefoldersportsdayfordamagedfiles”
+  bench-add-message run 2 order: 1x, worst 5435 ms 192 px at 28.32s “alsocheckthephotosfolder / startingthefullcheckitreadseveryf”
+  bench-add-message run 2 follow: 2x, worst 222 ms 388 px at 34.62s “halfwaynodamagedfilessofarcheckingthesecondhalf”
+  bench-add-message run 2 opens: 1x, worst 182 ms 700 px at 12.78s “checkthefoldersportsdayfordamagedfiles”
+  bench-add-message run 3 order: 2x, worst 20832 ms 192 px at 30.68s “alsocheckthephotosfolder / startingthefullcheckitreadseveryf”
+  bench-add-message run 3 follow: 4x, worst 2680 ms 388 px at 22.77s “whatilookedatinsportsday”
+  bench-add-message run 3 opens: 1x, worst 334 ms 700 px at 13.95s “checkthefoldersportsdayfordamagedfiles”
+  bench-stop run 1 follow: 3x, worst 212 ms 388 px at 33.84s “weeklycopytoanexternaldriveunplugitbetweenrunssoransomwareca”
+  bench-stop run 1 opens: 1x, worst 91 ms 700 px at 13.84s “onelastlookatthedatesintax2024”
+  bench-stop run 2 follow: 4x, worst 3742 ms 388 px at 19.57s “torunthesamecheckontax2024yourself”
+  bench-stop run 2 opens: 1x, worst 184 ms 700 px at 11.80s “onelastlookatthedatesintax2024”
+  bench-stop run 3 follow: 3x, worst 2646 ms 388 px at 24.79s “torunthesamecheckontax2024yourself”
+  bench-stop run 3 opens: 1x, worst 192 ms 700 px at 12.45s “onelastlookatthedatesintax2024”
+  bench-network-gap run 1 follow: 1x, worst 6755 ms 216 px at 54.39s “cdmntphotosoldtown”
+  bench-network-gap run 1 opens: 1x, worst 223 ms 700 px at 13.02s “thecomparisonforoldtownisdonesoimreadingtheoddonesbyhand”
+  bench-network-gap run 2 follow: 2x, worst 6707 ms 176 px at 64.22s “cdmntphotosoldtown”
+  bench-network-gap run 2 opens: 1x, worst 143 ms 700 px at 13.75s “thecomparisonforoldtownisdonesoimreadingtheoddonesbyhand”
+  bench-network-gap run 3 follow: 2x, worst 6639 ms 176 px at 63.90s “cdmntphotosoldtown”
+  bench-network-gap run 3 opens: 1x, worst 158 ms 700 px at 12.83s “thecomparisonforoldtownisdonesoimreadingtheoddonesbyhand”
+  bench-send-offline run 1 follow: 2x, worst 126450 ms 188 px at 63.95s “countingthefilesinlesson3first”
+  bench-send-offline run 1 opens: 1x, worst 232 ms 486 px at 12.73s “lesson2has7damagedfilestheother4672openandmatchthecopy”
+  bench-send-offline run 2 follow: 2x, worst 126712 ms 186 px at 63.76s “lesson3has1damagedfiletheother7940openandmatchthecopy”
+  bench-send-offline run 2 opens: 1x, worst 125 ms 486 px at 12.73s “lesson2has7damagedfilestheother4672openandmatchthecopy”
+  bench-send-offline run 3 follow: 2x, worst 126434 ms 170 px at 63.90s “countingthefilesinlesson3first”
+  bench-send-offline run 3 opens: 1x, worst 138 ms 486 px at 12.55s “lesson2has7damagedfilestheother4672openandmatchthecopy”
+
+ios                           stays     once    order  reading   follow    blank    opens   opens after
+bench-open                      0/3      0/3      0/3        -        -      0/3      0/3   1766 ms
+bench-return                    0/3      0/3      0/3      0/3        -      0/3      0/3   1049 ms, 1186 ms, 481 ms
+bench-read-back                 0/3      0/3      0/3      0/3      0/3      0/3      0/3   512 ms
+bench-answer                    0/3      0/3      0/3        -      3/3      0/3      0/3   903 ms
+bench-read-while-writing        0/3      0/3      0/3      0/3      0/3      0/3      0/3   827 ms
+bench-long-task                 0/3      0/3      0/3        -      3/3      0/3      0/3   860 ms
+bench-leave-and-return          2/3      3/3      0/3        -      3/3      0/3      0/3   870 ms, 498 ms, 298 ms
+bench-add-message               0/3      3/3      3/3        -      3/3      0/3      0/3   889 ms
+bench-stop                      0/3      0/3      0/3        -      3/3      0/3      0/3   915 ms
+bench-network-gap               0/3      0/3      0/3        -      0/3      0/3      0/3   838 ms
+bench-send-offline              0/3      0/3      0/3        -      3/3      0/3      0/3   885 ms
+typical length, ms            10616     6544    18299        -     6552        -        -
+typical jump, px/dp/pt            -      306      140        -       52        -        -
+ios: 10 of 67 promises broken (goal: 0)
+  bench-answer run 1 follow: 4x, worst 7312 ms 51 px at 36.68s “srcvolume1photos”
+  bench-answer run 2 follow: 4x, worst 7403 ms 51 px at 143.27s “srcvolume1photos”
+  bench-answer run 3 follow: 4x, worst 6758 ms 51 px at 38.65s “srcvolume1photos”
+  bench-long-task run 1 follow: 2x, worst 6569 ms 47 px at 73.13s “thenightlybackupnowtakes38minutesinsteadof4hours10minutesitw”
+  bench-long-task run 2 follow: 4x, worst 6458 ms 47 px at 60.39s “thenightlybackupnowtakes38minutesinsteadof4hours10minutesitw”
+  bench-long-task run 3 follow: 3x, worst 6371 ms 47 px at 63.95s “thenightlybackupnowtakes38minutesinsteadof4hours10minutesitw”
+  bench-leave-and-return run 1 stays: 4x, worst 10498 ms 0 px at 56.18s “thenightlybackuptakesoverfourhoursfindoutwhyandfixit”
+  bench-leave-and-return run 1 once: 6x, worst 9517 ms 438 px at 57.52s “foundittheexcludelistpointsatafolderthatwasrenamedinoctobers”
+  bench-leave-and-return run 1 follow: 5x, worst 6841 ms 335 px at 70.88s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-leave-and-return run 2 stays: 7x, worst 10733 ms 0 px at 52.74s “thenightlybackuptakesoverfourhoursfindoutwhyandfixit”
+  bench-leave-and-return run 2 once: 6x, worst 7532 ms 438 px at 56.41s “foundittheexcludelistpointsatafolderthatwasrenamedinoctobers”
+  bench-leave-and-return run 2 follow: 6x, worst 6298 ms 367 px at 68.08s “thenightlybackupnowtakes38minutesinsteadof4hours10minutesitw”
+  bench-leave-and-return run 3 once: 1x, worst 300 ms 72 px at 54.80s “illstartwithlastnightslogandthejobssettings”
+  bench-leave-and-return run 3 follow: 4x, worst 6934 ms 243 px at 73.58s “thenightlybackupnowtakes38minutesinsteadof4hours10minutesitw”
+  bench-add-message run 1 once: 1x, worst 6581 ms 306 px at 53.77s “halfwaynodamagedfilessofarcheckingthesecondhalf”
+  bench-add-message run 1 order: 2x, worst 6581 ms 140 px at 53.77s “all48212filesareintactthecheckread31tbin / alsocheckthephoto”
+  bench-add-message run 1 follow: 3x, worst 2974 ms 168 px at 17.54s “sportsdayisfineall3286filesopenandmatchthecopy”
+  bench-add-message run 2 once: 1x, worst 6394 ms 306 px at 53.58s “halfwaynodamagedfilessofarcheckingthesecondhalf”
+  bench-add-message run 2 order: 3x, worst 18299 ms 140 px at 35.28s “alsocheckthephotosfolder / halfwaynodamagedfilessofarcheckin”
+  bench-add-message run 2 follow: 3x, worst 16533 ms 98 px at 35.28s “cdmntphotossportsday”
+  bench-add-message run 3 once: 2x, worst 6508 ms 306 px at 57.03s “halfwaynodamagedfilessofarcheckingthesecondhalf”
+  bench-add-message run 3 order: 3x, worst 18300 ms 140 px at 38.73s “alsocheckthephotosfolder / halfwaynodamagedfilessofarcheckin”
+  bench-add-message run 3 follow: 3x, worst 16683 ms 98 px at 38.73s “cdmntphotossportsday”
+  bench-stop run 1 follow: 1x, worst 6359 ms 30 px at 30.91s “nightlysnapshotonthenastakessecondsandkeepsdeletedphotosreco”
+  bench-stop run 2 follow: 1x, worst 6594 ms 30 px at 29.59s “nightlysnapshotonthenastakessecondsandkeepsdeletedphotosreco”
+  bench-stop run 3 follow: 1x, worst 6534 ms 52 px at 33.54s “nightlysnapshotonthenastakessecondsandkeepsdeletedphotosreco”
+  bench-send-offline run 1 follow: 1x, worst 619 ms 11 px at 60.19s “lesson2has7damagedfilestheother4672openandmatchthecopy”
+  bench-send-offline run 2 follow: 1x, worst 618 ms 56 px at 49.72s “lesson2has7damagedfilestheother4672openandmatchthecopy”
+  bench-send-offline run 3 follow: 1x, worst 636 ms 56 px at 50.27s “lesson2has7damagedfilestheother4672openandmatchthecopy”

@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- The chat page of planted.py. Class names as in recorder.js; window.PLAN says what to do. Glitches last 300 ms. -->
+<meta charset="utf-8" />
+<style>
+  body { margin: 0; font: 16px/24px sans-serif; height: 100vh; display: flex; flex-direction: column; }
+  .chat-thread { position: relative; flex: 1; overflow-y: auto; overflow-anchor: none; padding: 0 20px 60px 340px; }
+  .chat-thread > p { margin: 12px 0; }
+  .chat-footer { height: 60px; }
+</style>
+<div class="chat-thread" id="thread"></div>
+<div class="chat-footer"><textarea></textarea></div>
+<script>
+  const [plan, step, title, lines] = window.PLAN;
+  const thread = document.getElementById("thread");
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const act = (text) => window.__uxSink(JSON.stringify(["act", Date.now(), text]));
+  const end = () => (thread.scrollTop = thread.scrollHeight);
+  const add = (text) => {
+    const el = document.createElement("p");
+    el.textContent = text;
+    thread.append(el);
+    return el;
+  };
+  const GLITCH = 300;
+  const plant = {
+    async stays(p) { p[2].style.visibility = "hidden"; await wait(GLITCH); p[2].style.visibility = ""; },
+    async once(p) {
+      const copy = p[2].cloneNode(true);
+      copy.style.cssText = `position:absolute;margin:0;top:${thread.scrollHeight - 40}px`;
+      thread.append(copy); await wait(GLITCH); copy.remove();
+    },
+    async order(p) {
+      const far = p[3].offsetTop - p[2].offsetTop;
+      p[2].style.transform = `translateY(${far}px)`; p[3].style.transform = `translateY(${-far}px)`;
+      await wait(GLITCH);
+      p[2].style.transform = p[3].style.transform = "";
+    },
+    async reading() { thread.scrollTop += 120; },
+    async follow() { thread.scrollTop -= 120; await wait(GLITCH); end(); },
+    async blank() {
+      const all = [...thread.children];
+      thread.replaceChildren(); await wait(GLITCH); thread.replaceChildren(...all); end();
+    },
+    async opens() { end(); },
+  };
+  (async () => {
+    await wait(300);
+    act(`begin open ${title}`);
+    if (plan === "calm-loading-sign") {
+      const sign = add("Loading"); sign.className = "loading";
+      await wait(500); sign.remove();
+    }
+    const last = lines.slice(-4);
+    lines.slice(0, -4).forEach(add);
+    end();
+    if (plan === "opens") thread.scrollTop -= 200;
+    act(`end open ${title}`);
+    await wait(1500);
+    if (step === "scroll") { act("begin scroll -500"); thread.scrollTop -= 500; act("end scroll -500"); await wait(2500); }
+    if (step === "say") { act("begin say x"); act("end say x"); await wait(1000); }
+    if (step !== "open") {
+      // New text comes in word by word. Whoever follows is taken along; whoever reads back is left alone.
+      for (const text of last) {
+        const p = add("");
+        for (const word of text.split(" ")) {
+          p.textContent += (p.textContent && " ") + word;
+          if (step === "say") end();
+          await wait(25);
+        }
+      }
+      await wait(700);
+    }
+    const box = thread.getBoundingClientRect();
+    const seen = [...thread.children].filter((p) => p.getBoundingClientRect().top > box.top + 60);
+    await plant[plan]?.(seen);
+    await wait(2000);
+    act("end scene");
+    await wait(300);
+    document.title = "done";
+  })();
+</script>
