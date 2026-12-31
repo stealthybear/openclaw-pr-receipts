@@ -1,0 +1,35 @@
+pair02  | finish 383  cpu_all 2587  cpu_finish 268  worst 83  layout 0  frames 14  top 193  | finish 365  cpu_all 1924  cpu_finish 274  worst 100  layout 3  frames 9  top 196
+pair03  | finish 361  cpu_all 2526  cpu_finish 267  worst 100  layout 0  frames 13  top 198  | finish 372  cpu_all 2014  cpu_finish 276  worst 67  layout 4  frames 14  top 205
+pair04  | finish 429  cpu_all 2404  cpu_finish 279  worst 83  layout 0  frames 16  top 200  | finish 386  cpu_all 2250  cpu_finish 275  worst 71  layout 4  frames 9  top 197
+pair05  | finish 392  cpu_all 2678  cpu_finish 295  worst 99  layout 0  frames 13  top 196  | finish 367  cpu_all 1789  cpu_finish 267  worst 60  layout 4  frames 12  top 197
+pair06  | finish 448  cpu_all 2443  cpu_finish 284  worst 95  layout 0  frames 15  top 197  | finish 362  cpu_all 1822  cpu_finish 258  worst 33  layout 0  frames 13  top 196
+pair07  | finish 377  cpu_all 2632  cpu_finish 283  worst 100  layout 0  frames 11  top 196  | finish 255  cpu_all 2170  cpu_finish 309  worst 83  layout 0  frames 10  top 197
+pair08  | finish 432  cpu_all 2408  cpu_finish 297  worst 95  layout 0  frames 15  top 200  | finish 419  cpu_all 2112  cpu_finish 288  worst 52  layout 4  frames 11  top 205
+pair09  | finish 367  cpu_all 2466  cpu_finish 280  worst 74  layout 0  frames 17  top 198  | finish 267  cpu_all 1978  cpu_finish 299  worst 95  layout 0  frames 11  top 197
+pair10  | finish 369  cpu_all 2509  cpu_finish 281  worst 83  layout 0  frames 14  top 195  | finish 411  cpu_all 2107  cpu_finish 289  worst 66  layout 5  frames 15  top 206
+pair11  | finish 409  cpu_all 2464  cpu_finish 288  worst 82  layout 0  frames 17  top 199  | finish 414  cpu_all 1953  cpu_finish 312  worst 68  layout 7  frames 15  top 197
+pair12  | finish 383  cpu_all 2754  cpu_finish 316  worst 89  layout 0  frames 13  top 198  | finish 187  cpu_all 1969  cpu_finish 271  worst 33  layout 0  frames 10  top 197
+pair13  | finish 383  cpu_all 2605  cpu_finish 282  worst 78  layout 0  frames 16  top 197  | finish 368  cpu_all 1953  cpu_finish 278  worst 83  layout 4  frames 9  top 196
+pair15  | finish 353  cpu_all 2508  cpu_finish 277  worst 83  layout 0  frames 14  top 194  | finish 350  cpu_all 1948  cpu_finish 268  worst 56  layout 4  frames 6  top 197
+pair16  | finish 346  cpu_all 2144  cpu_finish 265  worst 67  layout 2  frames 12  top 200  | finish 371  cpu_all 1699  cpu_finish 255  worst 43  layout 5  frames 14  top 197
+pair17  | finish 331  cpu_all 2241  cpu_finish 237  worst 72  layout 0  frames 11  top 193  | finish 341  cpu_all 1868  cpu_finish 267  worst 63  layout 4  frames 13  top 205
+pair18  | finish 379  cpu_all 2334  cpu_finish 267  worst 65  layout 0  frames 15  top 193  | finish 381  cpu_all 1711  cpu_finish 280  worst 83  layout 4  frames 14  top 197
+pair19  | finish 402  cpu_all 2129  cpu_finish 255  worst 83  layout 0  frames 18  top 199  | finish 243  cpu_all 1663  cpu_finish 254  worst 74  layout 0  frames 11  top 197
+pair20  | finish 370  cpu_all 2165  cpu_finish 269  worst 83  layout 0  frames 17  top 201  | finish 235  cpu_all 1765  cpu_finish 261  worst 68  layout 0  frames 11  top 197
+pair21  | finish 363  cpu_all 2316  cpu_finish 252  worst 77  layout 0  frames 15  top 195  | finish 389  cpu_all 1737  cpu_finish 263  worst 83  layout 4  frames 9  top 198
+pair22  | finish 336  cpu_all 2268  cpu_finish 260  worst 73  layout 0  frames 13  top 194  | finish 333  cpu_all 1749  cpu_finish 223  worst 50  layout 4  frames 9  top 205
+pair23  | finish 339  cpu_all 2439  cpu_finish 260  worst 67  layout 0  frames 12  top 198  | finish 359  cpu_all 2001  cpu_finish 252  worst 83  layout 4  frames 13  top 195
+pair24  | finish 318  cpu_all 2226  cpu_finish 221  worst 65  layout 0  frames 11  top 194  | finish 382  cpu_all 1696  cpu_finish 265  worst 73  layout 0  frames 13  top 197
+pair25  | finish 385  cpu_all 2290  cpu_finish 263  worst 78  layout 0  frames 15  top 199  | finish 410  cpu_all 1829  cpu_finish 282  worst 50  layout 4  frames 15  top 205
+pair26  | finish 405  cpu_all 2092  cpu_finish 291  worst 75  layout 0  frames 16  top 200  | finish 406  cpu_all 1687  cpu_finish 264  worst 86  layout 0  frames 14  top 196
+pair27  | finish 371  cpu_all 2046  cpu_finish 249  worst 80  layout 0  frames 15  top 200  | finish 383  cpu_all 1745  cpu_finish 286  worst 83  layout 4  frames 12  top 195
+pair28  | finish 405  cpu_all 2329  cpu_finish 286  worst 83  layout 0  frames 15  top 198  | finish 226  cpu_all 1635  cpu_finish 246  worst 65  layout 3  frames 10  top 197
+pair29  | finish 335  cpu_all 2304  cpu_finish 222  worst 83  layout 0  frames 12  top 194  | finish 334  cpu_all 1697  cpu_finish 244  worst 56  layout 4  frames 7  top 197
+pair30  | finish 370  cpu_all 2294  cpu_finish 258  worst 83  layout 0  frames 12  top 194  | finish 357  cpu_all 1665  cpu_finish 269  worst 50  layout 6  frames 12  top 197
+28 pairs, void: [('pair01', ['not the same lines: 128 and 206']), ('pair14', ['not the same lines: 131 and 197'])]
+finish     old median 374.3, new median 366.4; difference -31.0 (95%: -58.1 to -4.0), in percent -8.2 (-15.4 to -1.1)
+cpu_all    old median 2368.7, new median 1825.4; difference -516.4 (95%: -576.0 to -456.9), in percent -21.7 (-24.2 to -19.2)
+cpu_finish old median 268.5, new median 268.7; difference +0.8 (95%: -8.3 to +9.9), in percent +0.3 (-3.1 to +3.7)
+worst      old median 83.4, new median 67.4; difference -14.2 (95%: -22.9 to -5.6), in percent -17.5 (-28.1 to -6.9)
+layout     old median 0.2, new median 3.7; difference +2.8 (95%: +2.1 to +3.6), in percent +1022.1 (+748.0 to +1296.2)
+PASS

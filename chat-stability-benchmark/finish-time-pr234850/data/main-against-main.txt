@@ -1,0 +1,12 @@
+pair01  | finish 366  cpu_all 1821  cpu_finish 245  worst 67  layout 0  frames 13  top 89  | finish 387  cpu_all 2023  cpu_finish 262  worst 73  layout 0  frames 13  top 87
+pair02  | finish 366  cpu_all 2043  cpu_finish 222  worst 72  layout 0  frames 17  top 86  | finish 554  cpu_all 1878  cpu_finish 244  worst 82  layout 0  frames 13  top 87
+pair03  | finish 366  cpu_all 1837  cpu_finish 245  worst 75  layout 0  frames 14  top 88  | finish 391  cpu_all 2172  cpu_finish 288  worst 83  layout 0  frames 16  top 88
+pair04  | finish 338  cpu_all 1770  cpu_finish 251  worst 65  layout 0  frames 12  top 89  | finish 300  cpu_all 1797  cpu_finish 196  worst 67  layout 0  frames 10  top 85
+pair05  | finish 404  cpu_all 1916  cpu_finish 260  worst 83  layout 0  frames 12  top 89  | finish 343  cpu_all 1930  cpu_finish 251  worst 82  layout 0  frames 12  top 88
+5 pairs, void: []
+finish     old median 366.2, new median 387.4; difference +26.9 (95%: -94.3 to +148.1), in percent +7.3 (-25.6 to +40.2)
+cpu_all    old median 1836.6, new median 1929.6; difference +82.5 (95%: -155.7 to +320.7), in percent +4.4 (-8.3 to +17.1)
+cpu_finish old median 245.2, new median 250.8; difference +3.6 (95%: -43.4 to +50.6), in percent +1.5 (-17.7 to +20.7)
+worst      old median 71.8, new median 82.1; difference +4.8 (95%: -1.1 to +10.6), in percent +6.6 (-1.5 to +14.7)
+layout     old median 0.2, new median 0.2; difference -0.0 (95%: -0.1 to +0.1), in percent -4.0 (-51.2 to +43.2)
+FAIL

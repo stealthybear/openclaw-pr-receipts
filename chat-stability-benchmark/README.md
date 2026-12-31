@@ -19,6 +19,8 @@ Each result names the exact build. A build with extra patches is always labelled
 break counts as a failed check. `-` means the scene doesn't test that rule. `?` is a broken recording, never a pass. The two
 rows below the scenes show how long and how far the worst fault of a failed run typically was.
 
+Separate test: [does the Android reading fix make answers finish later?](finish-time-pr234850/README.md) (2026-12-31)
+
 ## The rules
 
 | Rule | Promise to the reader |
