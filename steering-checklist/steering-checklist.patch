@@ -1,0 +1,867 @@
+diff --git a/src/agents/harness/host-tool-loopback.test.ts b/src/agents/harness/host-tool-loopback.test.ts
+index 7dad83895af..501ff72c64a 100644
+--- a/src/agents/harness/host-tool-loopback.test.ts
++++ b/src/agents/harness/host-tool-loopback.test.ts
+@@ -249,6 +249,11 @@ describe("openHarnessToolLoopback", () => {
+   });
+   afterEach(() => admission.close());
+ 
++  it("gives tools the thread of the turn, where a background command reports", async () => {
++    await open({}, { currentThreadTs: "42" });
++    expect(state.contextRun?.currentThreadTs).toBe("42");
++  });
++
+   it("serves each turn on its own bearer and retires it at close", async () => {
+     const first = await open({ excludedTools: ["sessions_yield"] });
+     const bearer = grantOf(first.loopback).token;
+diff --git a/src/auto-reply/reply/agent-runner-execution-steering-thread.test.ts b/src/auto-reply/reply/agent-runner-execution-steering-thread.test.ts
+new file mode 100644
+index 00000000000..da4750193c6
+--- /dev/null
++++ b/src/auto-reply/reply/agent-runner-execution-steering-thread.test.ts
+@@ -0,0 +1,78 @@
++// Ties the steering checklist to the thread a runtime is really given for a web message.
++import "./agent-runner-execution.test-support.js";
++import { describe, expect, it, vi } from "vitest";
++import { buildEmbeddedAttemptToolRunContext } from "../../agents/embedded-agent-runner/run/attempt-tool-run-context.js";
++import type { TemplateContext } from "../templating.js";
++import { resolveRoutedDeliveryThreadId } from "./routed-delivery-thread.js";
++import { CHAT_KEYS, readSavedThread, type ChatOrigin } from "./steering-checklist.test-support.js";
++
++const {
++  createCliFollowupRun,
++  createFollowupRun,
++  createMinimalRunAgentTurnParams,
++  getExecuteAgentTurnForTest,
++  requireMockCall,
++  requireRecord,
++  setupAgentRunnerExecutionTestState,
++  useProductionEmbeddedRunExecutionParamsForTest,
++} = await import("./agent-runner-execution.test-support.js");
++const state = await setupAgentRunnerExecutionTestState();
++
++const chats = Object.keys(CHAT_KEYS) as ChatOrigin[];
++
++describe.each(["Claude Code", "Codex, ACPX or built-in"] as const)(
++  "thread a web message gives its tools: %s",
++  (runtime) => {
++    it.each(chats)("chat began on %s", async (began) => {
++      const { isInternalMessageChannel } = await vi.importActual<
++        typeof import("../../utils/message-channel.js")
++      >("../../utils/message-channel.js");
++      state.isInternalMessageChannelMock.mockImplementation((channel) =>
++        isInternalMessageChannel(typeof channel === "string" ? channel : undefined),
++      );
++      await useProductionEmbeddedRunExecutionParamsForTest();
++      const result = { payloads: [{ text: "done" }], meta: {} };
++      state.runCliAgentMock.mockResolvedValue(result);
++      state.runEmbeddedAgentMock.mockResolvedValue(result);
++
++      const sessionKey = CHAT_KEYS[began];
++      const sessionCtx = {
++        Provider: "webchat",
++        Surface: "webchat",
++        OriginatingChannel: "webchat",
++        SessionKey: sessionKey,
++        MessageSid: "message",
++      } as TemplateContext;
++      const claudeCode = runtime === "Claude Code";
++      const followupRun = claudeCode
++        ? createCliFollowupRun("claude-cli", "claude-opus-5")
++        : createFollowupRun();
++      followupRun.run.messageProvider = "webchat";
++      followupRun.originatingChannel = "webchat";
++      followupRun.originatingThreadId = resolveRoutedDeliveryThreadId({
++        ctx: sessionCtx,
++        replyChannel: "webchat",
++        sessionKey,
++      });
++
++      const executeAgentTurn = await getExecuteAgentTurnForTest();
++      await executeAgentTurn(createMinimalRunAgentTurnParams({ followupRun, sessionCtx }));
++
++      const mock = claudeCode ? state.runCliAgentMock : state.runEmbeddedAgentMock;
++      const received = requireRecord(requireMockCall(mock, 0, "runtime")[0], "runtime");
++      const route = { run: followupRun.run, replyRoute: followupRun, sessionCtx };
++      expect(received.currentThreadTs).toBe(
++        readSavedThread(runtime, "a background command", route),
++      );
++      expect(received.currentThreadTs ?? received.messageThreadId).toBe(
++        readSavedThread(runtime, "a subagent", route),
++      );
++      if (!claudeCode) {
++        const builtInTools = buildEmbeddedAttemptToolRunContext(
++          received as Parameters<typeof buildEmbeddedAttemptToolRunContext>[0],
++        );
++        expect(builtInTools.currentThreadTs).toBe(received.currentThreadTs);
++      }
++    });
++  },
++);
+diff --git a/src/auto-reply/reply/agent-runner-steer-adoption.test-support.ts b/src/auto-reply/reply/agent-runner-steer-adoption.test-support.ts
+index 6fb0bc5b737..6e85cb5645c 100644
+--- a/src/auto-reply/reply/agent-runner-steer-adoption.test-support.ts
++++ b/src/auto-reply/reply/agent-runner-steer-adoption.test-support.ts
+@@ -36,6 +36,7 @@ export function attachSteerBackend(
+   operation: ReplyOperation,
+   toolAuthorityFingerprint: string,
+   options: Omit<ReplyBackendMessageInjectionV2, "version" | "isAvailable"> &
++    Partial<Pick<ReplyBackendMessageInjectionV2, "isAvailable">> &
+     Partial<Pick<ReplyBackendHandle, "runId" | "cancel">>,
+ ) {
+   const { runId, cancel = vi.fn(), ...injection } = options;
+diff --git a/src/auto-reply/reply/agent-runner-steer-checklist.test.ts b/src/auto-reply/reply/agent-runner-steer-checklist.test.ts
+new file mode 100644
+index 00000000000..1bdaaac667a
+--- /dev/null
++++ b/src/auto-reply/reply/agent-runner-steer-checklist.test.ts
+@@ -0,0 +1,249 @@
++// Who can steer what from messaging channels. Web and apps: chat-send-steering-checklist.test.ts.
++import { afterEach, describe, expect, it } from "vitest";
++import type { ChannelThreadingAdapter } from "../../channels/plugins/types.core.js";
++import { setRuntimeConfigSnapshot } from "../../config/runtime-snapshot.js";
++import { upsertSessionEntryCore } from "../../config/sessions/session-accessor.js";
++import type { OpenClawConfig } from "../../config/types.openclaw.js";
++import { clearAgentRunContext } from "../../infra/agent-run-registry.js";
++import { resetPluginRuntimeStateForTest, setActivePluginRegistry } from "../../plugins/runtime.js";
++import { getSessionControllerEntryForOperation } from "../../sessions/session-controller.state.js";
++import { testing } from "../../sessions/session-controller.test-support.js";
++import {
++  createChannelTestPluginBase,
++  createTestRegistry,
++} from "../../test-utils/channel-plugins.js";
++import { withOpenClawTestState } from "../../test-utils/openclaw-test-state.js";
++import { runActiveReplySteer } from "./agent-runner-steer-adoption.js";
++import {
++  attachSteerBackend,
++  createSteerParams,
++} from "./agent-runner-steer-adoption.test-support.js";
++import { finalizeInboundContext } from "./inbound-context.js";
++import { clearSessionQueues } from "./queue/cleanup.js";
++import type { ReplyOperationRunState } from "./reply-operation-run-state.js";
++import { createTestReplyOperation } from "./reply-run-registry.test-helpers.js";
++import { prepareReplyRunToolAuthority } from "./reply-tool-authority.js";
++import {
++  CHAT_KEYS,
++  createRunningTurn,
++  createTurn,
++  recordRun,
++  withRuntimes,
++  type RunningTurnStarter,
++} from "./steering-checklist.test-support.js";
++
++const ROUTES = {
++  "a Telegram direct-chat topic": {
++    channel: "telegram",
++    ChatType: "direct",
++    ChatId: "777001",
++    MessageThreadId: "42",
++  },
++  "a Telegram group topic": {
++    channel: "telegram",
++    ChatType: "group",
++    ChatId: "-100123456",
++    MessageThreadId: "42",
++  },
++  "a Slack thread": {
++    channel: "slack",
++    ChatType: "channel",
++    ChatId: "C123",
++    MessageThreadId: "1712000000.100",
++  },
++  "a Discord channel": {
++    channel: "discord",
++    ChatType: "channel",
++    ChatId: "555",
++    MessageThreadId: undefined,
++  },
++} as const;
++type Place = keyof typeof ROUTES;
++type Row = {
++  place: Place;
++  startedBy: RunningTurnStarter;
++  who: "the same person" | "a listed owner" | "another person";
++  steers: boolean;
++  /** Some ACPX agents don't accept input while they work (docs/tools/steer.md). */
++  agentCannotSteer?: true;
++};
++
++const starters = ["the person", "a background command", "a subagent"] as const;
++const places = Object.keys(ROUTES) as Place[];
++const rows: Row[] = [
++  ...places.flatMap((place) =>
++    starters.map((startedBy): Row => ({ place, startedBy, who: "the same person", steers: true })),
++  ),
++  ...places.flatMap((place): Row[] => [
++    { place, startedBy: "a background command", who: "a listed owner", steers: true },
++    {
++      place,
++      startedBy: "the person",
++      who: "the same person",
++      steers: false,
++      agentCannotSteer: true,
++    },
++  ]),
++  // Nobody else has a direct chat.
++  ...places
++    .filter((place) => ROUTES[place].ChatType !== "direct")
++    .flatMap((place) =>
++      starters.map((startedBy): Row => ({
++        place,
++        startedBy,
++        who: "another person",
++        // Discord keeps each person's request separate. A resumed turn waits for its requester.
++        steers: startedBy === "the person" && place !== "a Discord channel",
++      })),
++    ),
++  // Expected results come from "Automations and subagents" in docs/concepts/queue-steering.md,
++  // except where a line below names an issue.
++  ...places.flatMap((place): Row[] => [
++    { place, startedBy: "a job that reports here", who: "a listed owner", steers: true },
++    { place, startedBy: "a job that reports here", who: "the same person", steers: false },
++    { place, startedBy: "a job that may report nothing", who: "a listed owner", steers: false },
++    // Joining would send the answer to the other chat: https://github.com/openclaw/openclaw/issues/234467
++    {
++      place,
++      startedBy: "a job that reports to another chat",
++      who: "a listed owner",
++      steers: false,
++    },
++    // The docs name no exception for this; https://github.com/openclaw/openclaw/issues/232045
++    { place, startedBy: "another chat's task", who: "the same person", steers: true },
++  ]),
++];
++
++afterEach(() => {
++  testing.resetSessionControllerForTest();
++  resetPluginRuntimeStateForTest();
++});
++
++function useChannels() {
++  setActivePluginRegistry(
++    createTestRegistry(
++      (["telegram", "slack", "discord"] as const).map((id) => ({
++        pluginId: id,
++        source: "test",
++        plugin: {
++          ...createChannelTestPluginBase({ id }),
++          threading: {
++            buildToolContext: ({
++              context,
++            }: Parameters<NonNullable<ChannelThreadingAdapter["buildToolContext"]>>[0]) => ({
++              currentChannelId: context.To,
++              currentThreadTs:
++                context.MessageThreadId == null ? undefined : String(context.MessageThreadId),
++            }),
++          },
++        },
++      })),
++    ),
++  );
++}
++
++describe("steering from messaging channels", () => {
++  it.each(
++    withRuntimes(rows).map((row) => {
++      const verb = row.steers ? "steers" : "waits for";
++      const agent = row.agentCannotSteer ? "an agent that can't steer, a" : "a";
++      return [
++        `${row.who} in ${row.place} ${verb} ${agent} ${row.runtime} turn started by ${row.startedBy}`,
++        row,
++      ] as const;
++    }),
++  )("%s", async (_label, { runtime, place, startedBy, who, steers, agentCannotSteer }) => {
++    await withOpenClawTestState({ scenario: "minimal" }, async () => {
++      useChannels();
++      const listedOwner = who === "a listed owner";
++      const { channel, ...route } = ROUTES[place];
++      const cfg: OpenClawConfig = {
++        agents: { entries: { main: {} } },
++        ...(listedOwner ? { commands: { ownerAllowFrom: [`${channel}:alice`] } } : {}),
++        messages: { queue: { allowCollaborativeSteering: true } },
++      };
++      setRuntimeConfigSnapshot(cfg);
++      const sessionKey = CHAT_KEYS[place];
++      const entry = { sessionId: "checklist", updatedAt: 1 };
++      await upsertSessionEntryCore({ agentId: "main", sessionKey }, entry);
++      const message = (sender: string, id: string) =>
++        finalizeInboundContext({
++          ...route,
++          Body: id,
++          SessionKey: sessionKey,
++          Provider: channel,
++          Surface: channel,
++          OriginatingChannel: channel,
++          OriginatingTo: route.ChatId,
++          AccountId: "default",
++          SenderId: sender,
++          MessageSid: id,
++        });
++
++      const turn = createRunningTurn({
++        runtime,
++        startedBy,
++        listedOwner,
++        cfg,
++        entry,
++        sessionKey,
++        ctx: message("alice", "request"),
++      });
++      const operation = createTestReplyOperation({ sessionKey, sessionId: entry.sessionId });
++      await operation.bindToolAuthoritySnapshotAsync(prepareReplyRunToolAuthority(turn, entry));
++      const fingerprint = await operation.bindToolAuthorityRouteAsync(turn.run);
++      const delivered: string[] = [];
++      const runId = "running-turn";
++      recordRun(runId, startedBy, sessionKey);
++      attachSteerBackend(operation, fingerprint, {
++        runId,
++        isAvailable: () => !agentCannotSteer,
++        async queueMessage() {
++          throw new Error("Expected prepared steering");
++        },
++        async queueMessageAsync(text, options, preparation) {
++          await preparation.prepareCurrent();
++          preparation.assertCurrent();
++          delivered.push(text);
++          options?.onQueueAccepted?.(true);
++        },
++      });
++
++      const sessionCtx = message(who === "another person" ? "bob" : "alice", "correction");
++      const correction = createTurn({
++        cfg,
++        entry,
++        ctx: sessionCtx,
++        sessionKey,
++        listedOwner,
++        prompt: "use the other file",
++      });
++      correction.messageId = "correction";
++      const replyOperationRunState: ReplyOperationRunState = {};
++      try {
++        await runActiveReplySteer(
++          createSteerParams(sessionKey, correction, operation, {
++            runFollowup: async () => {},
++            sessionCtx,
++            sessionEntry: entry,
++            steeringIntent: { kind: "continue-existing" },
++            replyOperationRunState,
++          }),
++        );
++        expect(replyOperationRunState.admission).toMatchObject({
++          status: "accepted",
++          mode: steers ? "steer" : "followup",
++        });
++        expect(delivered).toEqual(steers ? [correction.prompt] : []);
++      } finally {
++        clearSessionQueues(
++          [sessionKey],
++          "reset",
++          getSessionControllerEntryForOperation(operation).target,
++        );
++        operation.complete();
++        clearAgentRunContext(runId);
++      }
++    });
++  });
++});
+diff --git a/src/auto-reply/reply/steering-checklist.test-support.ts b/src/auto-reply/reply/steering-checklist.test-support.ts
+new file mode 100644
+index 00000000000..546b208250b
+--- /dev/null
++++ b/src/auto-reply/reply/steering-checklist.test-support.ts
+@@ -0,0 +1,319 @@
++import { GATEWAY_OWNER_PROFILE_ID } from "../../../packages/gateway-protocol/src/schema/user-profile-constants.js";
++import { createTestOperatorAuthority } from "../../agents/admitted-run-context.test-support.js";
++import { resolveAgentDir, resolveAgentWorkspaceDir } from "../../agents/agent-scope.js";
++import { captureRequesterOrigin } from "../../agents/requester-origin.js";
++import type { SessionEntry } from "../../config/sessions/types.js";
++import type { OpenClawConfig } from "../../config/types.openclaw.js";
++import { makeCronJob } from "../../cron/delivery.test-helpers.js";
++import { TEST_SCHEDULED_TURN } from "../../cron/scheduled-occurrence.test-support.js";
++import { claimAgentRunContext } from "../../infra/agent-run-registry.js";
++import { INTERNAL_MESSAGE_CHANNEL } from "../../utils/message-channel.js";
++import { bindCommandOwnerAuthority } from "../command-owner-authority.js";
++import type { RuntimeMsgContext } from "../templating.js";
++import {
++  buildEmbeddedRunContext,
++  buildReplyRouteThreadingToolContext,
++} from "./agent-runner-utils.js";
++import { finalizeInboundContext } from "./inbound-context.js";
++import type { FollowupRun } from "./queue.js";
++import { createQueueTestRun } from "./queue.test-helpers.js";
++import { resolveInboundReplyToolAuthorityOverlay } from "./reply-tool-authority-inbound.js";
++import { resolveRoutedDeliveryThreadId } from "./routed-delivery-thread.js";
++import { buildSessionEventContext } from "./session-event-context.js";
++
++/**
++ * What runtimes can differ in here is the thread their tools save. Claude Code picks its own; the
++ * others get one prepared value. agent-runner-execution-steering-thread.test.ts checks what each
++ * group is given. That a runtime hands the value on to its tools is checked where it does so:
++ * Codex in dynamic-tool-build.completion.test-support.ts, ACPX models in
++ * host-tool-loopback.test.ts, the built-in runtime in agent-runner-execution-steering-thread.
++ * `/acp steer` always waits for the running turn (docs/tools/steer.md): commands-acp.owner.test.ts.
++ */
++export type SteeringRuntime = "Claude Code" | "Codex, ACPX or built-in";
++
++/**
++ * Only work a turn left running saves a thread. Whether a message waits for a job or for another
++ * chat's task is read from the run's record, which every runtime registers, so one covers those.
++ */
++export function withRuntimes<Row extends { startedBy?: string }>(rows: Row[]) {
++  return rows.flatMap((row) => {
++    const woken = row.startedBy === "a background command" || row.startedBy === "a subagent";
++    const runtimes: SteeringRuntime[] = woken
++      ? ["Claude Code", "Codex, ACPX or built-in"]
++      : ["Claude Code"];
++    return runtimes.map((runtime) => Object.assign({ runtime }, row));
++  });
++}
++
++/** Where a chat can begin. The session key keeps that shape wherever the chat is opened later. */
++export const CHAT_KEYS = {
++  "the web page": "agent:main:dashboard:checklist",
++  "a Telegram direct-chat topic": "agent:main:telegram:direct:777001:thread:777001:42",
++  "a Telegram group topic": "agent:main:telegram:group:-100123456:topic:42",
++  "a Slack thread": "agent:main:slack:channel:c123:thread:1712000000.100",
++  "a Discord channel": "agent:main:discord:channel:555",
++} as const;
++export type ChatOrigin = keyof typeof CHAT_KEYS;
++
++export type ScheduledJob =
++  | "a job that reports here"
++  | "a job that may report nothing"
++  | "a job that reports to another chat";
++export type RunningTurnStarter =
++  | "the person"
++  | "a background command"
++  | "a subagent"
++  /** The same person's agent in another chat handed the task over with `sessions_send`. */
++  | "another chat's task"
++  | ScheduledJob;
++
++const OTHER_CHAT_KEY = "agent:main:dashboard:other-chat";
++
++const isJob = (startedBy: RunningTurnStarter): startedBy is ScheduledJob =>
++  startedBy.startsWith("a job that");
++
++/** What OpenClaw records about the run when it starts; steering reads it to tell who gets the reply. */
++export function recordRun(runId: string, startedBy: RunningTurnStarter, sessionKey: string) {
++  claimAgentRunContext(runId, {
++    sessionKey,
++    // agent-run-admission-phase.ts
++    replyOwnedByPeerSession: startedBy === "another chat's task",
++    // prepareReplyTurnRunSource and resolveReplySessionEventDelivery
++    ...(isJob(startedBy)
++      ? {
++          cronRunsByJobId: new Map([["job", { nextCheckEnabled: false }]]),
++        }
++      : {}),
++    ...(startedBy === "a job that may report nothing" ? { sessionEventDelivery: false } : {}),
++  });
++}
++
++/**
++ * The thread that work started by a turn saves as its place to report. A background command saves
++ * the thread its runtime names; a subagent falls back to the thread of the turn itself.
++ * agent-runner-execution-steering-thread.test.ts checks this against the real runtime parameters.
++ */
++export function readSavedThread(
++  runtime: SteeringRuntime,
++  startedBy: "a background command" | "a subagent",
++  params: Pick<Parameters<typeof buildEmbeddedRunContext>[0], "run" | "sessionCtx"> & {
++    replyRoute: FollowupRun;
++  },
++): string | undefined {
++  const shared = { ...params, hasRepliedRef: undefined };
++  if (runtime !== "Claude Code") {
++    const context = buildEmbeddedRunContext(shared);
++    const saved =
++      startedBy === "a subagent"
++        ? (context.currentThreadTs ?? context.messageThreadId)
++        : context.currentThreadTs;
++    return saved == null ? undefined : String(saved);
++  }
++  const threading = buildReplyRouteThreadingToolContext(shared);
++  const thread = threading.sameChannelThreadRequired
++    ? threading.currentThreadTs
++    : (params.replyRoute.originatingThreadId ?? params.sessionCtx.MessageThreadId);
++  return thread == null ? undefined : String(thread);
++}
++
++export function createTurn(params: {
++  cfg: OpenClawConfig;
++  entry: SessionEntry;
++  ctx: RuntimeMsgContext;
++  sessionKey: string;
++  profileId?: string;
++  /** The channel sender is in commands.ownerAllowFrom. */
++  listedOwner?: boolean;
++  prompt: string;
++}): FollowupRun {
++  const { cfg, ctx, entry, sessionKey } = params;
++  const channelOwner = params.listedOwner
++    ? {
++        channelId: ctx.OriginatingChannel ?? "",
++        accountId: ctx.AccountId ?? "",
++        senderId: ctx.SenderId ?? "",
++      }
++    : undefined;
++  // decideChannelOwnerPrincipal gives a listed sender the shared owner's rights.
++  const profileId = channelOwner ? GATEWAY_OWNER_PROFILE_ID : params.profileId;
++  // Signed-in people here own the Gateway; other channel senders do not.
++  const senderIsOwner = profileId !== undefined;
++  const operatorAuthority = profileId
++    ? createTestOperatorAuthority({
++        profileId,
++        scopes: channelOwner
++          ? ["operator.admin"]
++          : ["operator.admin", "operator.read", "operator.write"],
++        gatewayAccessGrant: null,
++        channelOwner,
++      })
++    : undefined;
++  const overlay = resolveInboundReplyToolAuthorityOverlay({
++    ctx,
++    sessionEntry: entry,
++    senderIsOwner,
++    operatorAuthority,
++    disableTools: false,
++  });
++  const run = createQueueTestRun(
++    {
++      prompt: params.prompt,
++      originatingChannel: ctx.OriginatingChannel,
++      originatingTo: ctx.OriginatingTo,
++      originatingAccountId: ctx.AccountId,
++      originatingThreadId: resolveRoutedDeliveryThreadId({
++        ctx,
++        replyChannel: ctx.OriginatingChannel,
++        sessionKey,
++      }),
++    },
++    {
++      agentId: "main",
++      agentDir: resolveAgentDir(cfg, "main"),
++      workspaceDir: resolveAgentWorkspaceDir(cfg, "main"),
++      config: cfg,
++      sessionKey,
++      sessionId: entry.sessionId,
++      messageProvider: overlay.messageProvider,
++      chatType: overlay.chatType,
++      agentAccountId: overlay.agentAccountId,
++      conversationId: overlay.conversationId,
++      messageThreadId: overlay.messageThreadId,
++      groupId: overlay.groupId,
++      senderId: overlay.senderId,
++      senderIsOwner,
++      traceAuthorized: overlay.traceAuthorized,
++      inputProvenance: ctx.InputProvenance,
++      operatorProfileId: profileId,
++      requesterOrigin: captureRequesterOrigin({
++        ...overlay,
++        sessionKey,
++        operatorProfileId: profileId,
++      }),
++    },
++  );
++  run.operatorAuthority = operatorAuthority;
++  if (channelOwner) {
++    bindCommandOwnerAuthority(run.run, {
++      channelPrincipal: channelOwner,
++      operatorAuthority,
++      isCurrent: () => true,
++    });
++  }
++  return run;
++}
++
++/** A job names nobody as its requester, even one the owner created. */
++function createJobTurn(
++  startedBy: ScheduledJob,
++  params: Pick<Parameters<typeof createTurn>[0], "cfg" | "entry" | "ctx" | "sessionKey">,
++): FollowupRun {
++  const { cfg, ctx, entry, sessionKey } = params;
++  const route = {
++    channel: ctx.OriginatingChannel ?? INTERNAL_MESSAGE_CHANNEL,
++    to:
++      startedBy === "a job that reports to another chat"
++        ? "another-chat"
++        : (ctx.OriginatingTo ?? sessionKey),
++    accountId: ctx.AccountId,
++    threadId: ctx.MessageThreadId,
++  };
++  const scheduledAutomation = {
++    ...TEST_SCHEDULED_TURN,
++    job: makeCronJob({ id: "job", delivery: { mode: "announce", ...route } }),
++  };
++  const turn = createTurn({
++    cfg,
++    entry,
++    sessionKey,
++    ctx: finalizeInboundContext(
++      buildSessionEventContext({
++        cfg,
++        agentId: "main",
++        sessionKey,
++        text: "do the job",
++        options: { source: "cron", scheduledAutomation },
++        occurrenceId: "job-occurrence",
++        deliveryContext: route,
++        target: { sessionId: entry.sessionId, generation: "current" },
++        assertCurrent() {},
++      }),
++    ),
++    prompt: "do the job",
++  });
++  turn.run.scheduledAutomation = scheduledAutomation;
++  return turn;
++}
++
++/** Builds the running turn as OpenClaw does: a wake reports to the place its runtime saved. */
++export function createRunningTurn(params: {
++  runtime: SteeringRuntime;
++  startedBy: RunningTurnStarter;
++  cfg: OpenClawConfig;
++  entry: SessionEntry;
++  sessionKey: string;
++  /** A background command's wake names its sender only for a listed owner. */
++  listedOwner?: boolean;
++  /** The message that started the work. */
++  ctx: RuntimeMsgContext;
++  profileId?: string;
++}): FollowupRun {
++  const { runtime, startedBy, ctx, sessionKey } = params;
++  if (isJob(startedBy)) {
++    return createJobTurn(startedBy, params);
++  }
++  const asked = createTurn({ ...params, prompt: "do the work" });
++  if (startedBy === "the person") {
++    return asked;
++  }
++  const threadId =
++    startedBy === "another chat's task"
++      ? ctx.MessageThreadId
++      : readSavedThread(runtime, startedBy, {
++          run: asked.run,
++          replyRoute: asked,
++          sessionCtx: ctx,
++        });
++  const wakeCtx = finalizeInboundContext({
++    Body: "finished",
++    SessionKey: sessionKey,
++    Provider: ctx.Provider,
++    Surface: ctx.Surface,
++    OriginatingChannel: ctx.OriginatingChannel,
++    OriginatingTo: ctx.OriginatingTo,
++    ChatType: ctx.ChatType,
++    SenderId: startedBy === "a background command" && params.listedOwner ? ctx.SenderId : undefined,
++    AccountId: ctx.AccountId,
++    MessageThreadId: threadId,
++    InternalTurnSource: "event",
++    InputProvenance:
++      startedBy === "a background command"
++        ? { kind: "internal_system", sourceTool: "exec" }
++        : {
++            kind: "inter_session",
++            ...(startedBy === "a subagent"
++              ? { sourceSessionKey: "agent:main:subagent:child", sourceTool: "subagent_settle" }
++              : { sourceSessionKey: OTHER_CHAT_KEY, sourceTool: "sessions_send" }),
++          },
++  });
++  const listedOwner = params.listedOwner && startedBy === "a background command";
++  const woken = createTurn({ ...params, listedOwner, ctx: wakeCtx, prompt: "finished" });
++  const origin = asked.run.requesterOrigin;
++  if (startedBy === "another chat's task") {
++    // The task runs for whoever asked in the chat that handed it over.
++    woken.run.requesterOrigin = origin && { ...origin, sessionKey: OTHER_CHAT_KEY };
++    return woken;
++  }
++  if (startedBy === "a subagent") {
++    woken.run.requesterOrigin = origin;
++  } else if (origin?.conversationId) {
++    // A wake keeps its requester only when that person's message named a conversation.
++    woken.run.internalEventExecution = {
++      requesterOrigin: origin,
++      requesterSteerEligible: true,
++      onStarted() {},
++      onTerminal() {},
++    };
++  }
++  return woken;
++}
+diff --git a/src/gateway/server-methods/chat-send-steering-checklist.test.ts b/src/gateway/server-methods/chat-send-steering-checklist.test.ts
+new file mode 100644
+index 00000000000..1f4d87d86fa
+--- /dev/null
++++ b/src/gateway/server-methods/chat-send-steering-checklist.test.ts
+@@ -0,0 +1,157 @@
++// Who can steer what from web chat and the apps. Channels: agent-runner-steer-checklist.test.ts.
++import { describe, expect, it, vi } from "vitest";
++import { finalizeInboundContext } from "../../auto-reply/reply/inbound-context.js";
++import { prepareReplyRunToolAuthority } from "../../auto-reply/reply/reply-tool-authority.js";
++import {
++  CHAT_KEYS,
++  createRunningTurn,
++  recordRun,
++  type ChatOrigin,
++  type RunningTurnStarter,
++  type SteeringRuntime,
++  withRuntimes,
++} from "../../auto-reply/reply/steering-checklist.test-support.js";
++import { getRuntimeConfig } from "../../config/config.js";
++import { loadSessionEntry } from "../../config/sessions/session-accessor.js";
++import { dispatchInboundMessageMock, installGatewayTestHooks } from "../test-helpers.js";
++import { bindChatProfile } from "./chat-send-admission-fixtures.test-support.js";
++import { useBrowserFollowupFixture } from "./chat-send-pending-inputs.test-support.js";
++import { resolveChatSendCallerContext } from "./gateway-client-identity.js";
++
++installGatewayTestHooks({ scope: "suite" });
++const createFixture = useBrowserFollowupFixture();
++
++const APPS = {
++  web: { id: "openclaw-control-ui", version: "test", platform: "web", mode: "webchat" },
++  Android: { id: "openclaw-android", version: "test", platform: "android", mode: "ui" },
++  iOS: { id: "openclaw-ios", version: "test", platform: "ios", mode: "ui" },
++  Mac: { id: "openclaw-macos", version: "test", platform: "macos", mode: "ui" },
++} as const;
++type App = keyof typeof APPS;
++type Person = "the same person" | "the same person, fewer rights" | "another person";
++type Row = {
++  began?: ChatOrigin;
++  startedBy?: RunningTurnStarter;
++  startedFrom?: App;
++  who?: Person;
++  from?: App;
++  steers: boolean;
++};
++
++const chats = Object.keys(CHAT_KEYS) as ChatOrigin[];
++const apps = Object.keys(APPS) as App[];
++const starters = ["the person", "a background command", "a subagent"] as const;
++
++const runtime: SteeringRuntime = "Claude Code";
++const rows: (Row & { runtime: SteeringRuntime })[] = [
++  // The same person steers wherever the chat began, even from a sign-in with fewer rights.
++  ...withRuntimes(
++    chats.flatMap((began) =>
++      starters.map((startedBy) => ({
++        began,
++        startedBy,
++        who: "the same person, fewer rights" as const,
++        steers: true,
++      })),
++    ),
++  ),
++  // Which app a person uses doesn't depend on the runtime, so one is enough here.
++  ...apps.flatMap((from): (Row & { runtime: SteeringRuntime })[] => [
++    { from, startedFrom: from, startedBy: "a background command", steers: true, runtime },
++    { from, who: "another person", steers: true, runtime },
++    // A scheduled job keeps the answer separate, because it may have nothing to report.
++    { from, startedBy: "a job that reports here", steers: false, runtime },
++    // The docs name no exception for this; https://github.com/openclaw/openclaw/issues/232045
++    { from, startedBy: "another chat's task", steers: true, runtime },
++  ]),
++  // The same person on another device than the one they asked from.
++  { from: "Android", startedFrom: "web", startedBy: "a background command", steers: true, runtime },
++  // Not listed: another person during a turn a background command or subagent woke. The docs say
++  // they wait, today they steer; https://github.com/openclaw/openclaw/issues/236088 asks which.
++];
++
++const label = (row: (typeof rows)[number]) => {
++  const { began = "the web page", startedBy = "the person", startedFrom = "web" } = row;
++  const { who = "the same person", from = "web" } = row;
++  return `${who} on ${from} ${row.steers ? "steers" : "waits for"} a ${row.runtime} turn started by ${startedBy} (work asked for on ${startedFrom}, chat began on ${began})`;
++};
++
++describe("steering from web chat and the apps", () => {
++  it.each(rows.map((row) => [label(row), row] as const))("%s", async (_label, row) => {
++    const { began = "the web page", startedBy = "the person", startedFrom = "web" } = row;
++    const { who = "the same person", from = "web", steers } = row;
++    const sessionKey = CHAT_KEYS[began];
++    await using fixture = await createFixture({ sessionKey, preserveContent: true });
++    fixture.params.queueMode = "steer";
++    // The fixture skips the config defaults. This is the shipped one.
++    const cfg = {
++      ...getRuntimeConfig(),
++      messages: { queue: { allowCollaborativeSteering: true } },
++    };
++    fixture.context.getRuntimeConfig = () => cfg;
++    const operation = fixture.activeRun;
++    const entry = loadSessionEntry(fixture.scope);
++    if (!operation || !entry) {
++      throw new Error("Expected a running turn in a saved chat");
++    }
++
++    const { profile: owner } = bindChatProfile(fixture.client, "owner@example.test");
++    fixture.client.connect.client = { ...APPS[startedFrom] };
++    const turn = createRunningTurn({
++      runtime: row.runtime,
++      startedBy,
++      cfg,
++      entry,
++      sessionKey,
++      profileId: owner.id,
++      ctx: finalizeInboundContext({
++        Body: "do the work",
++        SessionKey: sessionKey,
++        ...resolveChatSendCallerContext(fixture.client),
++      }),
++    });
++    await operation.bindToolAuthoritySnapshotAsync(prepareReplyRunToolAuthority(turn, entry));
++    const fingerprint = await operation.bindToolAuthorityRouteAsync(turn.run);
++    const runId = `running-${row.runtime}`;
++    recordRun(runId, startedBy, sessionKey);
++    const delivered = vi.fn();
++    operation.attachBackend({
++      kind: "embedded",
++      runId,
++      toolAuthorityFingerprint: fingerprint,
++      supportsTranscriptCommitWait: true,
++      cancel: vi.fn(),
++      messageInjectionV2: {
++        version: 2,
++        isAvailable: () => true,
++        async queueMessage() {
++          throw new Error("Expected prepared steering");
++        },
++        async queueMessageAsync(text, options, preparation) {
++          await preparation.prepareCurrent();
++          preparation.assertCurrent();
++          delivered(text);
++          options?.onQueueAccepted?.(true);
++          await options?.userTurnTranscriptRecorder?.persistApproved();
++        },
++      },
++    });
++    operation.setPhase("running");
++
++    if (who === "another person") {
++      bindChatProfile(fixture.client, "another@example.test");
++    }
++    if (who !== "the same person") {
++      fixture.client.connect.scopes = ["operator.read", "operator.write"];
++    }
++    fixture.client.connect.client = { ...APPS[from] };
++    await fixture.send(undefined, {});
++    await vi.waitFor(() =>
++      expect(
++        delivered.mock.calls.length + dispatchInboundMessageMock.mock.calls.length,
++      ).toBeGreaterThan(0),
++    );
++
++    expect(delivered.mock.calls.length > 0 ? "steers" : "waits").toBe(steers ? "steers" : "waits");
++  });
++});
+diff --git a/test/vitest/vitest.database-worker-core-paths.mjs b/test/vitest/vitest.database-worker-core-paths.mjs
+index 55bf87cb1da..c7dee314ee3 100644
+--- a/test/vitest/vitest.database-worker-core-paths.mjs
++++ b/test/vitest/vitest.database-worker-core-paths.mjs
+@@ -769,6 +769,7 @@ export const databaseWorkerCoreTestFiles = [
+   "src/auto-reply/reply/agent-runner-execution-message-authority.test.ts",
+   "src/auto-reply/reply/agent-runner-execution-message-tools.test.ts",
+   "src/auto-reply/reply/agent-runner-execution-probes.test.ts",
++  "src/auto-reply/reply/agent-runner-execution-steering-thread.test.ts",
+   "src/auto-reply/reply/agent-runner-execution-progress.test.ts",
+   "src/auto-reply/reply/agent-runner-execution-provider-failure-audience.test.ts",
+   "src/auto-reply/reply/agent-runner-execution-provider-failures.test.ts",

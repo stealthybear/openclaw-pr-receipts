@@ -1,0 +1,109 @@
+pass  a listed owner in a Discord channel steers a Claude Code turn started by a background command
+FAIL  a listed owner in a Discord channel steers a Claude Code turn started by a job that reports here
+pass  a listed owner in a Discord channel steers a Codex, ACPX or built-in turn started by a background command
+pass  a listed owner in a Discord channel waits for a Claude Code turn started by a job that may report nothing
+pass  a listed owner in a Discord channel waits for a Claude Code turn started by a job that reports to another chat
+pass  a listed owner in a Slack thread steers a Claude Code turn started by a background command
+pass  a listed owner in a Slack thread steers a Claude Code turn started by a job that reports here
+pass  a listed owner in a Slack thread steers a Codex, ACPX or built-in turn started by a background command
+pass  a listed owner in a Slack thread waits for a Claude Code turn started by a job that may report nothing
+FAIL  a listed owner in a Slack thread waits for a Claude Code turn started by a job that reports to another chat
+pass  a listed owner in a Telegram direct-chat topic steers a Claude Code turn started by a background command
+pass  a listed owner in a Telegram direct-chat topic steers a Claude Code turn started by a job that reports here
+pass  a listed owner in a Telegram direct-chat topic steers a Codex, ACPX or built-in turn started by a background command
+pass  a listed owner in a Telegram direct-chat topic waits for a Claude Code turn started by a job that may report nothing
+FAIL  a listed owner in a Telegram direct-chat topic waits for a Claude Code turn started by a job that reports to another chat
+pass  a listed owner in a Telegram group topic steers a Claude Code turn started by a background command
+pass  a listed owner in a Telegram group topic steers a Claude Code turn started by a job that reports here
+pass  a listed owner in a Telegram group topic steers a Codex, ACPX or built-in turn started by a background command
+pass  a listed owner in a Telegram group topic waits for a Claude Code turn started by a job that may report nothing
+FAIL  a listed owner in a Telegram group topic waits for a Claude Code turn started by a job that reports to another chat
+pass  another person in a Discord channel waits for a Claude Code turn started by a background command
+pass  another person in a Discord channel waits for a Claude Code turn started by a subagent
+pass  another person in a Discord channel waits for a Claude Code turn started by the person
+pass  another person in a Discord channel waits for a Codex, ACPX or built-in turn started by a background command
+pass  another person in a Discord channel waits for a Codex, ACPX or built-in turn started by a subagent
+pass  another person in a Slack thread steers a Claude Code turn started by the person
+pass  another person in a Slack thread waits for a Claude Code turn started by a background command
+pass  another person in a Slack thread waits for a Claude Code turn started by a subagent
+pass  another person in a Slack thread waits for a Codex, ACPX or built-in turn started by a background command
+pass  another person in a Slack thread waits for a Codex, ACPX or built-in turn started by a subagent
+pass  another person in a Telegram group topic steers a Claude Code turn started by the person
+pass  another person in a Telegram group topic waits for a Claude Code turn started by a background command
+pass  another person in a Telegram group topic waits for a Claude Code turn started by a subagent
+pass  another person in a Telegram group topic waits for a Codex, ACPX or built-in turn started by a background command
+pass  another person in a Telegram group topic waits for a Codex, ACPX or built-in turn started by a subagent
+pass  another person on Android steers a Claude Code turn started by the person (work asked for on web, chat began on the web page)
+pass  another person on Mac steers a Claude Code turn started by the person (work asked for on web, chat began on the web page)
+pass  another person on iOS steers a Claude Code turn started by the person (work asked for on web, chat began on the web page)
+pass  another person on web steers a Claude Code turn started by the person (work asked for on web, chat began on the web page)
+FAIL  the same person in a Discord channel steers a Claude Code turn started by a background command
+pass  the same person in a Discord channel steers a Claude Code turn started by a subagent
+FAIL  the same person in a Discord channel steers a Claude Code turn started by another chat's task
+pass  the same person in a Discord channel steers a Claude Code turn started by the person
+FAIL  the same person in a Discord channel steers a Codex, ACPX or built-in turn started by a background command
+pass  the same person in a Discord channel steers a Codex, ACPX or built-in turn started by a subagent
+pass  the same person in a Discord channel waits for a Claude Code turn started by a job that reports here
+pass  the same person in a Discord channel waits for an agent that can't steer, a Claude Code turn started by the person
+pass  the same person in a Slack thread steers a Claude Code turn started by a background command
+pass  the same person in a Slack thread steers a Claude Code turn started by a subagent
+FAIL  the same person in a Slack thread steers a Claude Code turn started by another chat's task
+pass  the same person in a Slack thread steers a Claude Code turn started by the person
+pass  the same person in a Slack thread steers a Codex, ACPX or built-in turn started by a background command
+pass  the same person in a Slack thread steers a Codex, ACPX or built-in turn started by a subagent
+pass  the same person in a Slack thread waits for a Claude Code turn started by a job that reports here
+pass  the same person in a Slack thread waits for an agent that can't steer, a Claude Code turn started by the person
+pass  the same person in a Telegram direct-chat topic steers a Claude Code turn started by a background command
+pass  the same person in a Telegram direct-chat topic steers a Claude Code turn started by a subagent
+FAIL  the same person in a Telegram direct-chat topic steers a Claude Code turn started by another chat's task
+pass  the same person in a Telegram direct-chat topic steers a Claude Code turn started by the person
+pass  the same person in a Telegram direct-chat topic steers a Codex, ACPX or built-in turn started by a background command
+pass  the same person in a Telegram direct-chat topic steers a Codex, ACPX or built-in turn started by a subagent
+pass  the same person in a Telegram direct-chat topic waits for a Claude Code turn started by a job that reports here
+pass  the same person in a Telegram direct-chat topic waits for an agent that can't steer, a Claude Code turn started by the person
+pass  the same person in a Telegram group topic steers a Claude Code turn started by a background command
+pass  the same person in a Telegram group topic steers a Claude Code turn started by a subagent
+FAIL  the same person in a Telegram group topic steers a Claude Code turn started by another chat's task
+pass  the same person in a Telegram group topic steers a Claude Code turn started by the person
+pass  the same person in a Telegram group topic steers a Codex, ACPX or built-in turn started by a background command
+pass  the same person in a Telegram group topic steers a Codex, ACPX or built-in turn started by a subagent
+pass  the same person in a Telegram group topic waits for a Claude Code turn started by a job that reports here
+pass  the same person in a Telegram group topic waits for an agent that can't steer, a Claude Code turn started by the person
+pass  the same person on Android steers a Claude Code turn started by a background command (work asked for on Android, chat began on the web page)
+pass  the same person on Android steers a Claude Code turn started by a background command (work asked for on web, chat began on the web page)
+FAIL  the same person on Android steers a Claude Code turn started by another chat's task (work asked for on web, chat began on the web page)
+pass  the same person on Android waits for a Claude Code turn started by a job that reports here (work asked for on web, chat began on the web page)
+pass  the same person on Mac steers a Claude Code turn started by a background command (work asked for on Mac, chat began on the web page)
+FAIL  the same person on Mac steers a Claude Code turn started by another chat's task (work asked for on web, chat began on the web page)
+pass  the same person on Mac waits for a Claude Code turn started by a job that reports here (work asked for on web, chat began on the web page)
+pass  the same person on iOS steers a Claude Code turn started by a background command (work asked for on iOS, chat began on the web page)
+FAIL  the same person on iOS steers a Claude Code turn started by another chat's task (work asked for on web, chat began on the web page)
+pass  the same person on iOS waits for a Claude Code turn started by a job that reports here (work asked for on web, chat began on the web page)
+pass  the same person on web steers a Claude Code turn started by a background command (work asked for on web, chat began on the web page)
+FAIL  the same person on web steers a Claude Code turn started by another chat's task (work asked for on web, chat began on the web page)
+pass  the same person on web waits for a Claude Code turn started by a job that reports here (work asked for on web, chat began on the web page)
+pass  the same person, fewer rights on web steers a Claude Code turn started by a background command (work asked for on web, chat began on a Discord channel)
+pass  the same person, fewer rights on web steers a Claude Code turn started by a background command (work asked for on web, chat began on a Slack thread)
+pass  the same person, fewer rights on web steers a Claude Code turn started by a background command (work asked for on web, chat began on a Telegram direct-chat topic)
+pass  the same person, fewer rights on web steers a Claude Code turn started by a background command (work asked for on web, chat began on a Telegram group topic)
+pass  the same person, fewer rights on web steers a Claude Code turn started by a background command (work asked for on web, chat began on the web page)
+pass  the same person, fewer rights on web steers a Claude Code turn started by a subagent (work asked for on web, chat began on a Discord channel)
+pass  the same person, fewer rights on web steers a Claude Code turn started by a subagent (work asked for on web, chat began on a Slack thread)
+pass  the same person, fewer rights on web steers a Claude Code turn started by a subagent (work asked for on web, chat began on a Telegram direct-chat topic)
+pass  the same person, fewer rights on web steers a Claude Code turn started by a subagent (work asked for on web, chat began on a Telegram group topic)
+pass  the same person, fewer rights on web steers a Claude Code turn started by a subagent (work asked for on web, chat began on the web page)
+pass  the same person, fewer rights on web steers a Claude Code turn started by the person (work asked for on web, chat began on a Discord channel)
+pass  the same person, fewer rights on web steers a Claude Code turn started by the person (work asked for on web, chat began on a Slack thread)
+pass  the same person, fewer rights on web steers a Claude Code turn started by the person (work asked for on web, chat began on a Telegram direct-chat topic)
+pass  the same person, fewer rights on web steers a Claude Code turn started by the person (work asked for on web, chat began on a Telegram group topic)
+pass  the same person, fewer rights on web steers a Claude Code turn started by the person (work asked for on web, chat began on the web page)
+pass  the same person, fewer rights on web steers a Codex, ACPX or built-in turn started by a background command (work asked for on web, chat began on a Discord channel)
+pass  the same person, fewer rights on web steers a Codex, ACPX or built-in turn started by a background command (work asked for on web, chat began on a Slack thread)
+pass  the same person, fewer rights on web steers a Codex, ACPX or built-in turn started by a background command (work asked for on web, chat began on a Telegram direct-chat topic)
+pass  the same person, fewer rights on web steers a Codex, ACPX or built-in turn started by a background command (work asked for on web, chat began on a Telegram group topic)
+pass  the same person, fewer rights on web steers a Codex, ACPX or built-in turn started by a background command (work asked for on web, chat began on the web page)
+pass  the same person, fewer rights on web steers a Codex, ACPX or built-in turn started by a subagent (work asked for on web, chat began on a Discord channel)
+pass  the same person, fewer rights on web steers a Codex, ACPX or built-in turn started by a subagent (work asked for on web, chat began on a Slack thread)
+pass  the same person, fewer rights on web steers a Codex, ACPX or built-in turn started by a subagent (work asked for on web, chat began on a Telegram direct-chat topic)
+pass  the same person, fewer rights on web steers a Codex, ACPX or built-in turn started by a subagent (work asked for on web, chat began on a Telegram group topic)
+pass  the same person, fewer rights on web steers a Codex, ACPX or built-in turn started by a subagent (work asked for on web, chat began on the web page)
