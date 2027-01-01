@@ -144,6 +144,11 @@ class UxRecorder : ContentProvider() {
     shown.forEachIndexed { index, root ->
       val offset = IntArray(2).also { root.view.getLocationOnScreen(it) }
 
+      fun inputs(node: SemanticsNode): List<Float> =
+        node.children.flatMap(::inputs) +
+          if (node.layoutInfo.isPlaced && node.config.contains(SemanticsProperties.EditableText)) listOf(node.positionInWindow.y + offset[1]) else emptyList()
+      val inputs = inputs(root.semanticsOwner.unmergedRootSemanticsNode)
+
       fun visit(node: SemanticsNode, home: String, clip: Rect) {
         if (!node.layoutInfo.isPlaced) return // a row the list keeps for reuse: not on screen, still at its old place
         val c = node.config
@@ -154,11 +159,13 @@ class UxRecorder : ContentProvider() {
         if (c.getOrNull(SemanticsProperties.TestTag) == "sidebar-drawer") region = "sidebar"
         c.getOrNull(SemanticsProperties.VerticalScrollAxisRange)?.let { range ->
           inside = clip.intersect(box)
-          if (range.reverseScrolling && region == "page") {
+          // The chat is the list with the message box below it, whichever end the app counts its rows from.
+          // The message box scrolls too, so it is ruled out.
+          if (region == "page" && !c.contains(SemanticsProperties.EditableText) && box.height > 0 && inputs.any { it >= box.bottom - 2 }) {
             region = "thread"
             thread = box
             // The list knows no height. A fixed one keeps "how far from the newest message", which is what counts.
-            val away = dp(range.value())
+            val away = dp(if (range.reverseScrolling) range.value() else range.maxValue() - range.value())
             scroll = "[${TALL - dp(box.height) - away},$TALL,${dp(box.height)},${dp(box.top)}]"
           }
         }

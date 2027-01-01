@@ -36,7 +36,9 @@ CASES = {
 
 def texts(script, count=40):
     """Lines of the scripted chat that score.py can tell apart, one paragraph each."""
-    parts = [p[1] for f in FOLDERS for s in scenes.folder_steps(f) for p in s["parts"] if p[0] == "text"]
+    parts = [
+        p[1] for f in FOLDERS for s in scenes.folder_steps(f) for p in s["parts"] if p[0] == "text"
+    ]
     lines = [x for part in parts for x in part.split("\n") if script.find(x) and len(x) < 90]
     return list(dict.fromkeys(lines))[:count]
 
@@ -68,7 +70,9 @@ def main():
     lines = texts(script)
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
         out = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else tmp)
-        browser = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--headless=new"])
+        browser = p.chromium.launch(
+            executable_path="/usr/bin/google-chrome", args=["--headless=new"]
+        )
         for case, (step, rules) in CASES.items():
             record(browser, out / case, case, step, lines)
             result = score.judge(out / case, script, "web")
@@ -76,7 +80,11 @@ def main():
             ok = "rules" in result and set(found) == set(rules)
             wrong += not ok
             seen = ", ".join(f"{rule} ({f['ms']} ms, {f['far']} px)" for rule, f in found.items())
-            print("ok   " if ok else "WRONG", f"{case:18}", result.get("broken") or seen or "nothing found")
+            print(
+                "ok   " if ok else "WRONG",
+                f"{case:18}",
+                result.get("broken") or seen or "nothing found",
+            )
         browser.close()
     print(f"{len(CASES) - wrong} of {len(CASES)} as planted")
     return 1 if wrong else 0

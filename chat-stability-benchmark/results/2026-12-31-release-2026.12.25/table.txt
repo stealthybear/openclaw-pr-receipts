@@ -1,0 +1,73 @@
+
+web                           stays     once    order  reading   follow    blank    opens   opens after
+bench-open                      0/3      0/3      0/3        -        -      3/3      3/3   398 ms
+bench-return                    0/3      0/3      0/3      0/3        -      3/3      3/3   288 ms, 294 ms, 133 ms
+bench-read-back                 0/3      0/3      0/3      0/3      0/3      2/3      3/3   289 ms
+bench-answer                    0/3      0/3      0/3        -      0/3      2/3      0/3   270 ms
+bench-read-while-writing        0/3      0/3      0/3      0/3      0/3      2/3      0/3   359 ms
+bench-long-task                 3/3      0/3      0/3        -      3/3      1/3      3/3   311 ms
+bench-leave-and-return          3/3      0/3      0/3        -      3/3      3/3      0/3   326 ms, 313 ms, 112 ms
+bench-add-message               0/3      0/3      3/3        -      3/3      3/3      0/3   487 ms
+bench-stop                      0/3      0/3      0/3        -      0/3      2/3      0/3   353 ms
+bench-network-gap               0/3      0/3      0/3        -      0/3      2/3      0/3   401 ms
+bench-send-offline              0/3      0/3      0/3        -      0/3      1/3      3/3   294 ms
+typical length, ms              286        -     7990        -      603      152      223
+typical jump, px/dp/pt            -        -       86        -       33        -      767
+web: 22 of 67 promises broken (goal: 0)
+  bench-open run 1 blank: 1x, worst 215 ms 0 px at 4.79s “nothing there”
+  bench-open run 1 opens: 2x, worst 235 ms 767 px at 5.01s “2020winterhas6735filescomparingthemwithlastmonthscopynow”
+  bench-open run 2 blank: 1x, worst 205 ms 0 px at 4.78s “nothing there”
+  bench-open run 2 opens: 2x, worst 275 ms 767 px at 4.99s “2020winterhas6735filescomparingthemwithlastmonthscopynow”
+  bench-open run 3 blank: 1x, worst 221 ms 0 px at 4.71s “nothing there”
+  bench-open run 3 opens: 2x, worst 229 ms 767 px at 4.93s “2020winterhas6735filescomparingthemwithlastmonthscopynow”
+  bench-return run 1 blank: 2x, worst 144 ms 0 px at 13.24s “nothing there”
+  bench-return run 1 opens: 2x, worst 223 ms 767 px at 4.73s “2020winterhas6735filescomparingthemwithlastmonthscopynow”
+  bench-return run 2 blank: 2x, worst 170 ms 0 px at 4.68s “nothing there”
+  bench-return run 2 opens: 2x, worst 191 ms 767 px at 4.85s “2020winterhas6735filescomparingthemwithlastmonthscopynow”
+  bench-return run 3 blank: 1x, worst 124 ms 0 px at 4.55s “nothing there”
+  bench-return run 3 opens: 2x, worst 215 ms 767 px at 4.67s “2020winterhas6735filescomparingthemwithlastmonthscopynow”
+  bench-read-back run 1 opens: 2x, worst 232 ms 767 px at 4.72s “2020winterhas6735filescomparingthemwithlastmonthscopynow”
+  bench-read-back run 2 blank: 1x, worst 135 ms 0 px at 4.58s “nothing there”
+  bench-read-back run 2 opens: 2x, worst 240 ms 767 px at 4.72s “2020winterhas6735filescomparingthemwithlastmonthscopynow”
+  bench-read-back run 3 blank: 1x, worst 138 ms 0 px at 4.60s “nothing there”
+  bench-read-back run 3 opens: 2x, worst 207 ms 767 px at 4.74s “2020winterhas6735filescomparingthemwithlastmonthscopynow”
+  bench-answer run 2 blank: 1x, worst 126 ms 0 px at 5.39s “nothing there”
+  bench-answer run 3 blank: 1x, worst 132 ms 0 px at 5.40s “nothing there”
+  bench-read-while-writing run 1 blank: 1x, worst 477 ms 0 px at 4.80s “nothing there”
+  bench-read-while-writing run 3 blank: 1x, worst 129 ms 0 px at 4.54s “nothing there”
+  bench-long-task run 1 stays: 9x, worst 733 ms 0 px at 55.43s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-long-task run 1 follow: 6x, worst 612 ms 12 px at 45.52s “cdmntphotosskitrip”
+  bench-long-task run 1 opens: 2x, worst 271 ms 597 px at 6.13s “campinghas7damagedfilestheother4169openandmatchthecopy”
+  bench-long-task run 2 stays: 9x, worst 295 ms 0 px at 52.35s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-long-task run 2 follow: 6x, worst 616 ms 12 px at 42.88s “cdmntphotosskitrip”
+  bench-long-task run 2 blank: 1x, worst 156 ms 0 px at 5.52s “nothing there”
+  bench-long-task run 2 opens: 2x, worst 178 ms 597 px at 5.68s “campinghas7damagedfilestheother4169openandmatchthecopy”
+  bench-long-task run 3 stays: 9x, worst 303 ms 0 px at 51.60s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-long-task run 3 follow: 6x, worst 585 ms 12 px at 42.20s “cdmntphotosskitrip”
+  bench-long-task run 3 opens: 2x, worst 180 ms 597 px at 5.54s “campinghas7damagedfilestheother4169openandmatchthecopy”
+  bench-leave-and-return run 1 stays: 2x, worst 278 ms 0 px at 51.83s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-leave-and-return run 1 follow: 7x, worst 612 ms 33 px at 42.26s “thenightlybackuptakesoverfourhoursfindoutwhyandfixit”
+  bench-leave-and-return run 1 blank: 2x, worst 254 ms 0 px at 4.85s “nothing there”
+  bench-leave-and-return run 2 stays: 2x, worst 221 ms 0 px at 50.03s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-leave-and-return run 2 follow: 7x, worst 582 ms 33 px at 40.68s “thenightlybackuptakesoverfourhoursfindoutwhyandfixit”
+  bench-leave-and-return run 2 blank: 1x, worst 146 ms 0 px at 4.55s “nothing there”
+  bench-leave-and-return run 3 stays: 2x, worst 270 ms 0 px at 50.09s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-leave-and-return run 3 follow: 7x, worst 603 ms 33 px at 40.65s “thenightlybackuptakesoverfourhoursfindoutwhyandfixit”
+  bench-leave-and-return run 3 blank: 1x, worst 178 ms 0 px at 4.54s “nothing there”
+  bench-add-message run 1 order: 1x, worst 3179 ms 86 px at 38.70s “alsocheckthephotosfolder / startingthefullcheckitreadseveryf”
+  bench-add-message run 1 follow: 3x, worst 3410 ms 190 px at 38.47s “afullreadof44randomones”
+  bench-add-message run 1 blank: 1x, worst 269 ms 0 px at 4.76s “nothing there”
+  bench-add-message run 2 order: 1x, worst 7990 ms 86 px at 35.51s “alsocheckthephotosfolder / startingthefullcheckitreadseveryf”
+  bench-add-message run 2 follow: 2x, worst 465 ms 190 px at 35.05s “whatilookedatinsportsday”
+  bench-add-message run 2 blank: 1x, worst 164 ms 0 px at 4.55s “nothing there”
+  bench-add-message run 3 order: 1x, worst 8119 ms 86 px at 35.58s “alsocheckthephotosfolder / startingthefullcheckitreadseveryf”
+  bench-add-message run 3 follow: 2x, worst 447 ms 190 px at 35.14s “whatilookedatinsportsday”
+  bench-add-message run 3 blank: 1x, worst 275 ms 0 px at 4.63s “nothing there”
+  bench-stop run 1 blank: 1x, worst 149 ms 0 px at 4.67s “nothing there”
+  bench-stop run 2 blank: 1x, worst 148 ms 0 px at 4.62s “nothing there”
+  bench-network-gap run 2 blank: 1x, worst 141 ms 0 px at 4.57s “nothing there”
+  bench-network-gap run 3 blank: 1x, worst 183 ms 0 px at 4.63s “nothing there”
+  bench-send-offline run 1 opens: 2x, worst 255 ms 767 px at 4.80s “lesson1has3953filescomparingthemwithlastmonthscopynow”
+  bench-send-offline run 2 blank: 1x, worst 114 ms 0 px at 4.55s “nothing there”
+  bench-send-offline run 2 opens: 2x, worst 202 ms 767 px at 4.67s “lesson1has3953filescomparingthemwithlastmonthscopynow”
+  bench-send-offline run 3 opens: 2x, worst 221 ms 767 px at 4.71s “lesson1has3953filescomparingthemwithlastmonthscopynow”

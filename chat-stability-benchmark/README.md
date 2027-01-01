@@ -11,6 +11,8 @@ please say so in the tracking issue.
 
 | Date | OpenClaw build | Web | Android | iPhone | Files |
 |---|---|---|---|---|---|
+| 2026-12-31 | unmodified `main`, 17c13055fdb | 11 of 67 failed | not run | not run | [table](results/2026-12-31-main-17c13055fdb/table.txt) |
+| 2026-12-31 | unmodified release 2026.12.25 | 22 of 67 failed | not run | not run | [table](results/2026-12-31-release-2026.12.25/table.txt) |
 | 2026-12-28 | unmodified `main`, 9de66602e0b | 12 of 67 failed | 22 of 67 failed | 10 of 67 failed | [table](results/2026-12-28-main-9de66602e0b/table.txt) |
 
 Each result names the exact build. A build with extra patches is always labelled as one.
@@ -56,6 +58,7 @@ Score the published recordings again. This needs only a recent Python 3:
     python3 ../../code/score.py web=web-1,web-2,web-3 android=android-1,android-2,android-3 ios=ios-1,ios-2,ios-3
 
 It should print exactly [table.txt](results/2026-12-28-main-9de66602e0b/table.txt), then list every fault with its time and text.
+The two results from 2026-12-31 have Web recordings only: leave out `android=…` and `ios=…` there.
 
 See whether it catches a glitch at all. This plants one glitch per rule in a small chat page in real Chrome, next to four
 pages that behave. It needs Chrome, ffmpeg and Python's `playwright`:

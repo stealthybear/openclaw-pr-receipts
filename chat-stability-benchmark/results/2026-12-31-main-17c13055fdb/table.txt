@@ -1,0 +1,49 @@
+
+web                           stays     once    order  reading   follow    blank    opens   opens after
+bench-open                      0/3      0/3      0/3        -        -      0/3      3/3   631 ms
+bench-return                    0/3      0/3      0/3      0/3        -      0/3      3/3   483 ms, 571 ms, 154 ms
+bench-read-back                 0/3      0/3      0/3      0/3      0/3      0/3      3/3   395 ms
+bench-answer                    0/3      0/3      0/3        -      0/3      0/3      0/3   407 ms
+bench-read-while-writing        0/3      0/3      0/3      0/3      0/3      0/3      0/3   371 ms
+bench-long-task                 3/3      0/3      0/3        -      3/3      0/3      3/3   408 ms
+bench-leave-and-return          3/3      0/3      0/3        -      3/3      0/3      0/3   378 ms, 503 ms, 397 ms
+bench-add-message               0/3      0/3      3/3        -      3/3      0/3      0/3   424 ms
+bench-stop                      0/3      0/3      0/3        -      0/3      0/3      0/3   392 ms
+bench-network-gap               0/3      0/3      0/3        -      0/3      0/3      0/3   348 ms
+bench-send-offline              0/3      0/3      0/3        -      0/3      0/3      3/3   423 ms
+typical length, ms              250        -     8245        -      611        -      144
+typical jump, px/dp/pt            -        -       86        -       12        -      447
+web: 11 of 67 promises broken (goal: 0)
+  bench-open run 1 opens: 2x, worst 249 ms 447 px at 5.70s “countingthefilesin2021springfirst”
+  bench-open run 2 opens: 2x, worst 184 ms 447 px at 5.25s “countingthefilesin2021springfirst”
+  bench-open run 3 opens: 2x, worst 142 ms 447 px at 5.05s “countingthefilesin2021springfirst”
+  bench-return run 1 opens: 2x, worst 110 ms 447 px at 4.93s “countingthefilesin2021springfirst”
+  bench-return run 2 opens: 2x, worst 150 ms 447 px at 4.93s “countingthefilesin2021springfirst”
+  bench-return run 3 opens: 2x, worst 113 ms 447 px at 4.84s “countingthefilesin2021springfirst”
+  bench-read-back run 1 opens: 2x, worst 188 ms 447 px at 5.02s “countingthefilesin2021springfirst”
+  bench-read-back run 2 opens: 2x, worst 132 ms 447 px at 4.77s “countingthefilesin2021springfirst”
+  bench-read-back run 3 opens: 2x, worst 115 ms 447 px at 4.80s “countingthefilesin2021springfirst”
+  bench-long-task run 1 stays: 2x, worst 255 ms 0 px at 51.21s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-long-task run 1 follow: 7x, worst 611 ms 31 px at 41.82s “cdmntphotosskitrip”
+  bench-long-task run 1 opens: 1x, worst 138 ms 258 px at 5.67s “skitriphas1414filescomparingthemwithlastmonthscopynow”
+  bench-long-task run 2 stays: 2x, worst 236 ms 0 px at 51.97s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-long-task run 2 follow: 6x, worst 607 ms 12 px at 42.55s “cdmntphotosskitrip”
+  bench-long-task run 2 opens: 1x, worst 144 ms 258 px at 5.70s “skitriphas1414filescomparingthemwithlastmonthscopynow”
+  bench-long-task run 3 stays: 2x, worst 289 ms 0 px at 51.03s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-long-task run 3 follow: 7x, worst 595 ms 31 px at 41.68s “cdmntphotosskitrip”
+  bench-long-task run 3 opens: 1x, worst 153 ms 258 px at 5.68s “skitriphas1414filescomparingthemwithlastmonthscopynow”
+  bench-leave-and-return run 1 stays: 2x, worst 306 ms 0 px at 51.53s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-leave-and-return run 1 follow: 6x, worst 678 ms 12 px at 41.53s “thenightlybackuptakesoverfourhoursfindoutwhyandfixit”
+  bench-leave-and-return run 2 stays: 2x, worst 246 ms 0 px at 50.48s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-leave-and-return run 2 follow: 6x, worst 569 ms 12 px at 40.49s “thenightlybackuptakesoverfourhoursfindoutwhyandfixit”
+  bench-leave-and-return run 3 stays: 2x, worst 217 ms 0 px at 50.24s “38minutesrunningtherestoretestbeforeicallitdone”
+  bench-leave-and-return run 3 follow: 6x, worst 604 ms 12 px at 40.74s “thenightlybackuptakesoverfourhoursfindoutwhyandfixit”
+  bench-add-message run 1 order: 1x, worst 8186 ms 86 px at 36.25s “alsocheckthephotosfolder / startingthefullcheckitreadseveryf”
+  bench-add-message run 1 follow: 3x, worst 6591 ms 58 px at 37.85s “afullreadof44randomones”
+  bench-add-message run 2 order: 2x, worst 8771 ms 118 px at 17.91s “alsocheckthephotosfolder / halfwaynodamagedfilessofarcheckin”
+  bench-add-message run 2 follow: 4x, worst 633 ms 31 px at 18.73s “whatilookedatinsportsday”
+  bench-add-message run 3 order: 1x, worst 8245 ms 86 px at 35.68s “alsocheckthephotosfolder / startingthefullcheckitreadseveryf”
+  bench-add-message run 3 follow: 2x, worst 6642 ms 12 px at 37.28s “afullreadof44randomones”
+  bench-send-offline run 1 opens: 2x, worst 155 ms 439 px at 4.83s “checkthefolderlesson3fordamagedfiles”
+  bench-send-offline run 2 opens: 2x, worst 153 ms 439 px at 4.79s “checkthefolderlesson3fordamagedfiles”
+  bench-send-offline run 3 opens: 2x, worst 140 ms 439 px at 4.93s “checkthefolderlesson3fordamagedfiles”
