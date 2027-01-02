@@ -367,10 +367,10 @@ index 00000000000..1bdaaac667a
 +});
 diff --git a/src/auto-reply/reply/steering-checklist.test-support.ts b/src/auto-reply/reply/steering-checklist.test-support.ts
 new file mode 100644
-index 00000000000..546b208250b
+index 00000000000..71fb6164c23
 --- /dev/null
 +++ b/src/auto-reply/reply/steering-checklist.test-support.ts
-@@ -0,0 +1,319 @@
+@@ -0,0 +1,337 @@
 +import { GATEWAY_OWNER_PROFILE_ID } from "../../../packages/gateway-protocol/src/schema/user-profile-constants.js";
 +import { createTestOperatorAuthority } from "../../agents/admitted-run-context.test-support.js";
 +import { resolveAgentDir, resolveAgentWorkspaceDir } from "../../agents/agent-scope.js";
@@ -679,7 +679,25 @@ index 00000000000..546b208250b
 +  }
 +  if (startedBy === "a subagent") {
 +    woken.run.requesterOrigin = origin;
-+  } else if (origin?.conversationId) {
++    return woken;
++  }
++  // get-reply-run-execute.ts puts the sender saved with the command back on the turn.
++  if (origin?.messageProvider && woken.run.requesterOrigin) {
++    const {
++      sessionKey: _key,
++      operatorProfileId: _profile,
++      messageThreadId: _thread,
++      ...sender
++    } = origin;
++    woken.run.requesterOrigin = {
++      ...woken.run.requesterOrigin,
++      senderId: sender.senderId,
++      senderE164: sender.senderE164,
++      conversationId: woken.run.requesterOrigin.conversationId ?? ctx.OriginatingTo,
++      asker: { ...sender, sessionKey: woken.run.requesterOrigin.sessionKey },
++    };
++  }
++  if (origin?.conversationId) {
 +    // A wake keeps its requester only when that person's message named a conversation.
 +    woken.run.internalEventExecution = {
 +      requesterOrigin: origin,
@@ -854,10 +872,10 @@ index 00000000000..1f4d87d86fa
 +  });
 +});
 diff --git a/test/vitest/vitest.database-worker-core-paths.mjs b/test/vitest/vitest.database-worker-core-paths.mjs
-index 55bf87cb1da..c7dee314ee3 100644
+index 37a78c6dc38..d35ec4ee41b 100644
 --- a/test/vitest/vitest.database-worker-core-paths.mjs
 +++ b/test/vitest/vitest.database-worker-core-paths.mjs
-@@ -769,6 +769,7 @@ export const databaseWorkerCoreTestFiles = [
+@@ -771,6 +771,7 @@ export const databaseWorkerCoreTestFiles = [
    "src/auto-reply/reply/agent-runner-execution-message-authority.test.ts",
    "src/auto-reply/reply/agent-runner-execution-message-tools.test.ts",
    "src/auto-reply/reply/agent-runner-execution-probes.test.ts",

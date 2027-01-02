@@ -8,7 +8,12 @@ a turn of its own. This table checks each promise: where you write, in which cha
 
 | Date | OpenClaw | Passed | Rows |
 |---|---|---|---|
-| 2026-12-31 | unmodified `main`, c94e8c98378 | 95 of 109 | [rows](results/2026-12-31-main-c94e8c98378/rows.txt) |
+| 2027-01-02 | unmodified `main`, 8cc2fc2b4b9 | 97 of 109 | [rows](results/2027-01-02-main-8cc2fc2b4b9/rows.txt) |
+
+*Correction:* the earlier 2026-12-31 run (`c94e8c98378`) reported 95 of 109 because the table's test helper left out the
+sender that `main` restores on woken Discord channel turns (since openclaw/openclaw#228110 and openclaw/openclaw#236816).
+With the fixed helper, `c94e8c98378` also gives 97 of 109 (channels rerun: 59 of 67; web/apps unchanged at 38 of 42), and
+all 109 rows were rerun in full on `8cc2fc2b4b9`.
 
 Each row is one sentence, such as "the same person in a Slack thread steers a Claude Code turn started by a background
 command". It fails when the message waits though it should join, or joins though it should wait.
@@ -17,7 +22,7 @@ command". It fails when the message waits though it should join, or joins though
 
 The table is a patch with tests only. It changes nothing in OpenClaw itself. In a checkout of `openclaw/openclaw`:
 
-    git checkout c94e8c98378
+    git checkout 8cc2fc2b4b9
     git apply steering-checklist.patch
     pnpm install --frozen-lockfile
     pnpm test src/auto-reply/reply/agent-runner-steer-checklist.test.ts
